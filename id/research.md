@@ -9,7 +9,7 @@ subtitle: "NLP dan ML untuk konteks Indonesia yang kurang terwakili"
 ---
 
 <p class="lead">
-Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili: secara linguistik, demografis, spesifik domain, dan modalitas. Tujuannya dua: memahami mengapa sistem arus utama gagal di situasi ini, dan membangun pendekatan yang robust terhadapnya.
+Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili: secara linguistik, demografis, spesifik domain, dan modalitas. Tujuannya dua: memahami mengapa sistem arus utama gagal di situasi ini, dan membangun pendekatan yang tangguh terhadapnya.
 </p>
 
 <h2>Bidang riset</h2>
@@ -46,7 +46,7 @@ Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin ar
 <h2 id="community-engagement">Pengabdian Masyarakat</h2>
 
 <p>
-Kegiatan pengabdian dan outreach, pilar ketiga Tridharma Perguruan Tinggi bersama
+Kegiatan pengabdian dan sosialisasi, pilar ketiga Tridharma Perguruan Tinggi bersama
 pengajaran dan riset. Ini proyek kolaboratif dengan sekolah dan organisasi komunitas,
 berfokus pada literasi digital dasar dan teknologi pendidikan.
 </p>

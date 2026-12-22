@@ -3,6 +3,7 @@ slug: pinus-workshop-2025
 title: Workshop Pengenalan Dasar Komputer Dan Praktek Penggunaan Aplikasi Spreadsheet
   Bagi Pemula Di Sekolah Pendidikan Integral Untuk Semua (PINUS)
 authors:
+- H. Hery
 - C.A. Haryani
 - A.E. Widjaja
 - R.E. Tarigan

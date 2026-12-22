@@ -11,7 +11,7 @@ subtitle: "Prototipe interaktif dari riset, pengajaran, dan sosialisasi"
 <p class="lead">
 Prototipe yang bisa dijalankan, dibagi tiga kategori: <strong>Proyek Saya</strong>
 untuk demo yang saya bangun dari riset saya sendiri dan proyek sampingan,
-<strong>Proyek Mahasiswa</strong> dari skripsi atau capstone mata kuliah yang saya bimbing, dan
+<strong>Proyek Mahasiswa</strong> dari skripsi atau proyek akhir mata kuliah yang saya bimbing, dan
 <strong>Sosialisasi</strong> dari kegiatan Open House untuk siswa SMA.
 </p>
 

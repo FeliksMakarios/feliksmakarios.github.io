@@ -12,7 +12,7 @@ description:
   en: IndoBERT-based semantic search prototype for Indonesian retail products. Type
     a product description in natural language and retrieve relevant matches.
   id: Prototipe pencarian semantik berbasis IndoBERT untuk produk ritel Indonesia.
-    Ketik deskripsi produk dengan bahasa natural dan temukan match yang relevan.
+    Ketik deskripsi produk dengan bahasa sehari-hari dan temukan produk yang relevan.
 demo_url: https://huggingface.co/spaces/Folma/IndoBERT-Retail-Search
 url_is_internal: false
 ---

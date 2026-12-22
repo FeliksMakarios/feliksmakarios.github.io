@@ -9,5 +9,5 @@ title:
   id: Analisis Proyeksi Emisi Karbon di Indonesia untuk Net Zero Emission
     Menggunakan Model Time Series
 area: applied-ml
-thesis_url: http://repository.uph.edu/id/eprint/69031/
+thesis_url: https://repository.uph.edu/id/eprint/69031/
 ---

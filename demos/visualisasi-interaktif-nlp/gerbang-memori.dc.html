@@ -37,7 +37,7 @@
     <!-- CONTROLS + SEQUENCE -->
     <section style="background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <input value="{{ sentence }}" onInput="{{ onInput }}" placeholder="ketik sebuah kalimat..." style="flex:1;min-width:240px;padding:10px 13px;border:1px solid #cdd2c9;border-radius:9px;background:#f7f8f5;color:#14304d;font-weight:600;font-family:inherit;font-size:14px"/>
+        <input aria-label="Ketik sebuah kalimat" value="{{ sentence }}" onInput="{{ onInput }}" placeholder="ketik sebuah kalimat..." style="flex:1;min-width:240px;padding:10px 13px;border:1px solid #cdd2c9;border-radius:9px;background:#f7f8f5;color:#14304d;font-weight:600;font-family:inherit;font-size:14px"/>
         <div style="display:flex;gap:7px;align-items:center">
           <button onClick="{{ reset }}" title="ulang" style="width:38px;height:38px;border:1px solid #cdd2c9;background:#f7f8f5;border-radius:9px;cursor:pointer;color:#14304d;font-size:15px;font-weight:700">&#8635;</button>
           <button onClick="{{ back }}" title="mundur" style="width:38px;height:38px;border:1px solid #cdd2c9;background:#f7f8f5;border-radius:9px;cursor:pointer;color:#14304d;font-size:15px;font-weight:700">&#9664;</button>
@@ -56,14 +56,14 @@
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:stretch">
 
       <!-- GATES -->
-      <section style="flex:1;min-width:320px;background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
+      <section style="flex:1;min-width:min(320px,100%);background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
         <div style="font-size:14px;font-weight:800;color:#14304d;margin-bottom:3px">Tiga gerbang pada langkah ini</div>
-        <p style="margin:0 0 14px;font-size:12px;color:#6d756c;line-height:1.45">Tiap gerbang bernilai 0 (tertutup) sampai 1 (terbuka penuh), dihitung dari kata sekarang dan ingatan sebelumnya.</p>
+        <p style="margin:0 0 14px;font-size:12px;color:#5f675b;line-height:1.45">Tiap gerbang bernilai 0 (tertutup) sampai 1 (terbuka penuh), dihitung dari kata sekarang dan ingatan sebelumnya.</p>
         <div style="display:flex;flex-direction:column;gap:15px">
           <sc-for list="{{ gates }}" as="g" hint-placeholder-count="3">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">
-                <span style="font-size:13px;font-weight:700;color:{{ g.color }}">{{ g.name }} <span style="color:#9aa295;font-weight:600;font-size:11.5px">{{ g.sub }}</span></span>
+                <span style="font-size:13px;font-weight:700;color:{{ g.color }}">{{ g.name }} <span style="color:#5f675b;font-weight:600;font-size:11.5px">{{ g.sub }}</span></span>
                 <span style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:{{ g.color }}">{{ g.pctTxt }}</span>
               </div>
               <div style="height:11px;background:#eef1ea;border-radius:6px;overflow:hidden">
@@ -78,15 +78,15 @@
       </section>
 
       <!-- CELL UPDATE FLOW -->
-      <section style="flex:1.25;min-width:360px;background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
+      <section style="flex:1.25;min-width:min(360px,100%);background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
         <div style="font-size:14px;font-weight:800;color:#14304d;margin-bottom:3px">Memperbarui cell state</div>
-        <p style="margin:0 0 12px;font-size:12px;color:#6d756c;line-height:1.45">Ingatan lama disaring gerbang lupa, lalu informasi baru dimasukkan lewat gerbang simpan.</p>
+        <p style="margin:0 0 12px;font-size:12px;color:#5f675b;line-height:1.45">Ingatan lama disaring gerbang lupa, lalu informasi baru dimasukkan lewat gerbang simpan.</p>
         <div style="display:flex;flex-direction:column;gap:9px">
           <sc-for list="{{ strips }}" as="s" hint-placeholder-count="6">
             <div style="opacity:{{ s.opacity }}">
               <div style="display:flex;justify-content:space-between;margin-bottom:3px">
                 <span style="font-size:11.5px;font-weight:700;color:{{ s.labelColor }}">{{ s.label }}</span>
-                <span style="font-size:10.5px;color:#9aa295;font-family:'Space Mono',monospace">{{ s.sub }}</span>
+                <span style="font-size:10.5px;color:#5f675b;font-family:'Space Mono',monospace">{{ s.sub }}</span>
               </div>
               <div style="display:flex;gap:2px;height:{{ s.h }}px;border-radius:4px;overflow:hidden;outline:{{ s.outline }}">
                 <sc-for list="{{ s.cells }}" as="c" hint-placeholder-count="12"><span style="flex:1;background:{{ c.bg }}"></span></sc-for>
@@ -95,7 +95,7 @@
           </sc-for>
         </div>
         <div style="margin-top:12px;background:#f5f7f2;border:1px solid #e3e7dd;border-radius:9px;padding:10px 12px;font-family:'Space Mono',monospace;font-size:12px;color:#3a4436;line-height:1.7">
-          cₜ = <span style="color:#b06a43;font-weight:700">f</span>&middot;cₜ₋₁ + <span style="color:#5b6b3a;font-weight:700">i</span>&middot;g<br/>
+          cₜ = <span style="color:#99552f;font-weight:700">f</span>&middot;cₜ₋₁ + <span style="color:#5b6b3a;font-weight:700">i</span>&middot;g<br/>
           hₜ = <span style="color:#2f6f7d;font-weight:700">o</span>&middot;tanh(cₜ)
         </div>
       </section>
@@ -103,10 +103,10 @@
 
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:stretch">
       <!-- CELL STATE OVER TIME -->
-      <section style="flex:1.4;min-width:360px;background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
+      <section style="flex:1.4;min-width:min(360px,100%);background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
           <div style="font-size:14px;font-weight:800;color:#14304d">Cell state di tiap langkah</div>
-          <span style="font-size:11.5px;color:#9aa295;font-family:'Space Mono',monospace">dim = {{ Hdim }}</span>
+          <span style="font-size:11.5px;color:#5f675b;font-family:'Space Mono',monospace">dim = {{ Hdim }}</span>
         </div>
         <div style="display:flex;flex-direction:column;gap:3px">
           <sc-for list="{{ cellRows }}" as="row" hint-placeholder-count="5">
@@ -121,21 +121,21 @@
       </section>
 
       <!-- RETENTION -->
-      <section style="flex:1;min-width:280px;background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
+      <section style="flex:1;min-width:min(280px,100%);background:#fff;border:1px solid #d8ddd2;border-radius:14px;padding:15px 16px">
         <div style="font-size:14px;font-weight:800;color:#14304d;margin-bottom:3px">Retensi ingatan</div>
-        <p style="margin:0 0 14px;font-size:12px;color:#6d756c;line-height:1.45">Kekuatan jejak kata pertama setelah beberapa langkah. Cell state LSTM menjaganya jauh lebih lama.</p>
+        <p style="margin:0 0 14px;font-size:12px;color:#5f675b;line-height:1.45">Kekuatan jejak kata pertama setelah beberapa langkah. Cell state LSTM menjaganya jauh lebih lama.</p>
         <div style="font-size:11px;font-weight:700;color:#2f6f7d;margin-bottom:4px">LSTM (cell state)</div>
         <div style="display:flex;align-items:flex-end;gap:5px;height:62px">
           <sc-for list="{{ lstmRet }}" as="m" hint-placeholder-count="7"><span style="flex:1;background:#2f6f7d;height:{{ m.pct }}%;min-height:2px;border-radius:3px 3px 0 0"></span></sc-for>
         </div>
-        <div style="font-size:11px;font-weight:700;color:#aab2a3;margin:12px 0 4px">RNN biasa</div>
+        <div style="font-size:11px;font-weight:700;color:#5f675b;margin:12px 0 4px">RNN biasa</div>
         <div style="display:flex;align-items:flex-end;gap:5px;height:62px;border-bottom:1.5px solid #dde2d6">
           <sc-for list="{{ rnnRet }}" as="m" hint-placeholder-count="7"><span style="flex:1;background:#c2c9bb;height:{{ m.pct }}%;min-height:2px;border-radius:3px 3px 0 0"></span></sc-for>
         </div>
         <div style="display:flex;gap:5px;margin-top:4px">
-          <sc-for list="{{ lstmRet }}" as="m" hint-placeholder-count="7"><span style="flex:1;text-align:center;font-family:'Space Mono',monospace;font-size:9.5px;color:#9aa295">{{ m.k }}</span></sc-for>
+          <sc-for list="{{ lstmRet }}" as="m" hint-placeholder-count="7"><span style="flex:1;text-align:center;font-family:'Space Mono',monospace;font-size:9.5px;color:#5f675b">{{ m.k }}</span></sc-for>
         </div>
-        <div style="text-align:center;font-size:10px;color:#9aa295;margin-top:2px">perbandingan ilustratif</div>
+        <div style="text-align:center;font-size:10px;color:#5f675b;margin-top:2px">perbandingan ilustratif</div>
       </section>
     </div>
   </main>
@@ -207,14 +207,14 @@ class Component extends DCLogic {
     const has=t>=1;
 
     const chips=toks.map((w,i)=>{ const done=i<t, cur=i===t-1;
-      return { word:w, bg:cur?'#14304d':(done?'#dfe6ea':'#f2f4ef'), color:cur?'#fff':(done?'#28465f':'#aab1a4'), border:cur?'#5b6b3a':'transparent', opacity:(done||cur)?1:0.55 }; });
+      return { word:w, bg:cur?'#14304d':(done?'#dfe6ea':'#f2f4ef'), color:cur?'#fff':(done?'#28465f':'#5f675b'), border:cur?'#5b6b3a':'transparent', opacity:(done||cur)?1:0.96 }; });
 
     const F=has?R.F[si]:new Array(this.H).fill(0);
     const I=has?R.I[si]:new Array(this.H).fill(0);
     const O=has?R.O[si]:new Array(this.H).fill(0);
     const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
     const gateDef=[
-      {name:'Lupa', key:'f', sub:'forget', rgb:[176,106,67], color:'#b06a43', vec:F},
+      {name:'Lupa', key:'f', sub:'forget', rgb:[176,106,67], color:'#99552f', vec:F},
       {name:'Simpan', key:'i', sub:'input', rgb:[91,107,58], color:'#5b6b3a', vec:I},
       {name:'Keluaran', key:'o', sub:'output', rgb:[47,111,125], color:'#2f6f7d', vec:O}
     ];
@@ -227,10 +227,10 @@ class Component extends DCLogic {
     const kept=has?this.mul(F,cPrev):cPrev;
     const added=has?this.mul(I,gCand):new Array(this.H).fill(0);
     const cNow=R.c[t], hNow=R.h[t];
-    const strip=(label,sub,vec,emph,lc)=>({ label, sub, cells:vec.map(v=>({bg:this.cs(v)})), opacity:has?1:0.5, h:emph?24:16, outline:emph?'2px solid #14304d':'none', labelColor:lc||'#56605a' });
+    const strip=(label,sub,vec,emph,lc)=>({ label, sub, cells:vec.map(v=>({bg:this.cs(v)})), opacity:has?1:0.95, h:emph?24:16, outline:emph?'2px solid #14304d':'none', labelColor:lc||'#56605a' });
     const strips=[
       strip('cₜ₋₁  ingatan lama','sebelumnya',cPrev,false),
-      strip('disimpan  =  f · cₜ₋₁','setelah gerbang lupa',kept,false,'#b06a43'),
+      strip('disimpan  =  f · cₜ₋₁','setelah gerbang lupa',kept,false,'#99552f'),
       strip('g  kandidat baru','tanh',gCand,false),
       strip('ditambah  =  i · g','setelah gerbang simpan',added,false,'#5b6b3a'),
       strip('cₜ  ingatan baru','disimpan + ditambah',cNow,true,'#14304d'),
@@ -239,7 +239,7 @@ class Component extends DCLogic {
 
     // cell state over time
     const cellRows=[];
-    for(let i=0;i<=t;i++){ cellRows.push({ label:'c'+i, labelColor:i===t?'#14304d':'#aab1a4', opacity:i===t?1:0.62, h:i===t?24:14, outline:i===t?'2px solid #14304d':'none', cells:R.c[i].map(v=>({bg:this.cs(v)})) }); }
+    for(let i=0;i<=t;i++){ cellRows.push({ label:'c'+i, labelColor:i===t?'#14304d':'#5f675b', opacity:i===t?1:0.95, h:i===t?24:14, outline:i===t?'2px solid #14304d':'none', cells:R.c[i].map(v=>({bg:this.cs(v)})) }); }
 
     // retention
     const steps=Math.max(n,6);

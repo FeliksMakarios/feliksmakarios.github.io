@@ -16,7 +16,7 @@ subtitle: "Tulisan teknis dengan notasi matematis"
 
 <p class="lead">
 Tempat saya menampung tulisan teknis berat yang butuh notasi matematis dan diagram
-yang tidak diakomodir dengan baik oleh Medium. Isinya dua jenis: <strong>tulisan
+yang tidak diakomodasi dengan baik oleh Medium. Isinya dua jenis: <strong>tulisan
 asli</strong> yang saya susun sendiri dengan kata-kata sendiri dari sumber-sumber yang
 saya cantumkan, dan <strong>terjemahan</strong> Bahasa Indonesia dari artikel yang menurut
 saya berharga, dengan atribusi penuh ke versi aslinya.

@@ -6,10 +6,10 @@ Live at <https://feliksmakarios.github.io>. Built with Jekyll and served by GitH
 
 ## Stack
 
-- **Jekyll** via the `github-pages` gem. GitHub Pages builds on every push to `main`; there is no CI or custom build step.
+- **Jekyll** via the `github-pages` gem. GitHub Pages builds on every push to `main`. `.github/workflows/check.yml` also builds the site and checks internal links and images on every push to `main` and every pull request.
 - **Custom layout**, no external theme. System fonts on the main pages, light/dark theme toggle, responsive down to ~360px with a collapsible menu on phones.
 - **Decap CMS** (`admin/`) for editing news, publications, students, demos, community service, teaching and blog posts from the browser.
-- **Plugins:** `jekyll-sitemap` only.
+- **Plugins:** `jekyll-sitemap` and `jekyll-feed`.
 
 ## Structure
 
@@ -58,7 +58,7 @@ You can also edit the files directly:
 | --- | --- |
 | Name, title, email, social links, CV path | `_config.yml` → `author` |
 | About text, home page | `en/index.md`, `id/index.md` |
-| News | `_news/*.md` (`date_str`, bilingual `title` and `body`) |
+| News | `_news/*.md` (`date_str`, bilingual `title` and `text`) |
 | Publications | `_publications/*.md` (see fields below) |
 | Students | `_students/*.md` (`status: current` or `alumni`) |
 | Research areas and open thesis topics | `_data/research.yml` |

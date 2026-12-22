@@ -9,7 +9,7 @@ title:
   id: Pembangkitan Peta Pikiran Menggunakan Metode Hierarchical Clustering dan
     Transformer untuk Artikel Ilmiah
 area: domain-specific-nlp
-thesis_url: http://repository.uph.edu/id/eprint/69104/
+thesis_url: https://repository.uph.edu/id/eprint/69104/
 publications:
   - biomind-bert-2026
 ---

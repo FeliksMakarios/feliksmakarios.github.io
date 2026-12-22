@@ -53,3 +53,5 @@ mjx-container[display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
 }
+/* MathJax's hidden screen-reader copy of a long inline formula can be wider than a phone */
+main { overflow-x: clip; }

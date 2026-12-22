@@ -3,6 +3,7 @@ slug: air-quality-xai-2025
 title: Exploring Socioeconomic Drivers of Air Quality in Singapore with Machine Learning
   and Explainable AI Techniques
 authors:
+- Riechie
 - F.V. Ferdinand
 - F.V.P. Samosir
 venue: 2025 22nd International Conference on Electrical Engineering/Electronics, Computer,

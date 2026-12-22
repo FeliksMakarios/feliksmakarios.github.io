@@ -11,6 +11,7 @@ subtitle: "Karya riset peer-reviewed (melalui telaah sejawat)"
 <p class="lead">
 Publikasi di jurnal dan konferensi internasional. Untuk publikasi pengabdian kepada
 masyarakat, lihat <a href="/id/research/#community-engagement">Pengabdian Masyarakat</a>.
+Label Open Access (Akses Terbuka) menandai artikel yang bisa dibaca gratis.
 </p>
 
 <div class="pub-filter" role="group" aria-label="Filter by area">
