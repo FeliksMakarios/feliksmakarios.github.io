@@ -1,6 +1,6 @@
 ---
 title:
-  en: Three current mentees defended their undergraduate theses
+  en: Three supervised students defended their undergraduate theses
   id: Tiga mahasiswa bimbingan menyelesaikan sidang skripsi
 date_str: '2026-06-15'
 text:

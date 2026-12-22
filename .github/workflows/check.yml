@@ -18,7 +18,7 @@ jobs:
       LC_ALL: C.UTF-8
       JEKYLL_ENV: production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: ruby/setup-ruby@v1
         with:

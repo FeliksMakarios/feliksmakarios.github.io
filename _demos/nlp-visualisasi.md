@@ -12,7 +12,7 @@ description:
     Processing course. Covers tokenization, embeddings, attention, sequential vs parallel
     computation, computational graphs, and several other core ideas in browser-only
     visualizations.
-  id: Galeri interaktif konsep-konsep NLP yang saya bangun sebagai pendamping mata kuliah Natural Language Processing. Mencakup tokenisasi, embedding (representasi vektor), atensi, komputasi sekuensial dan paralel, computational graph, serta beberapa ide inti lain dalam visualisasi yang berjalan di browser.
+  id: Galeri interaktif konsep-konsep NLP yang saya bangun sebagai pendamping mata kuliah Pemrosesan Bahasa Alami. Mencakup tokenisasi, embedding (representasi vektor), atensi, komputasi sekuensial dan paralel, graf komputasi, serta beberapa ide inti lain dalam visualisasi yang berjalan di peramban.
 demo_url: /demos/visualisasi-interaktif-nlp/
 url_is_internal: true
 ---

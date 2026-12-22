@@ -133,7 +133,7 @@ groups:
     name_id: Studio Pengembangan Aplikasi Data Science
     desc:
       en: Capstone-style project course where students build and deploy end-to-end data applications.
-      id: Mata kuliah bergaya capstone di mana mahasiswa membangun dan merilis aplikasi data menyeluruh.
+      id: Mata kuliah bergaya capstone di mana mahasiswa membangun aplikasi data dari awal sampai dirilis.
     offerings:
     - term: Genap 2025/2026
       code: INF20163
