@@ -41,8 +41,7 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
   <dd>I supervise undergraduate research primarily in NLP, with a steady minority of projects in applied machine learning. Recent thesis topics range from aspect-based sentiment analysis on Indonesian e-commerce to semantic search for theological corpora, dataset bias auditing, automatic speech recognition for Javanese, and tree-based ensemble methods for environmental data. The full list lives on the <a href="/en/students/">Students</a> page.</dd>
 
   <dt>Education</dt>
-  <dd><strong>M.Kom.</strong>, <a href="https://www.maranatha.edu/">Universitas Kristen Maranatha</a>, Bandung, 2022. Thesis introducing BESKlus, a BERT-based extractive summarization model with K-Means clustering for scientific papers, advised by <a href="https://smartech.maranatha.edu/dosen/hapnes-toba/" target="_blank" rel="noopener">Hapnes Toba</a> and <a href="https://smartech.maranatha.edu/dosen/mewati-ayub/" target="_blank" rel="noopener">Mewati Ayub</a>.<br>
-  <strong>S.Pd. in Informatics Engineering</strong>, <a href="https://um.ac.id/">Universitas Negeri Malang</a>, 2018, advised by <a href="https://pakar.um.ac.id/Data/Peneliti/u=7acd40b9-08f6-42ad-b72c-89b05c5dd868" target="_blank" rel="noopener">Heru Wahyu Herwanto</a> and <a href="https://pakar.um.ac.id/Data/Peneliti/u=7aa0937c-a5bd-4d63-9320-02680342670a" target="_blank" rel="noopener">Muhammad Jauharul Fuady</a>.</dd>
+  <dd>{% include education-en.html %}</dd>
 
   <dt>Service</dt>
   <dd>Head of the Undergraduate Informatics Study Program (Department Chair), UPH, April 2024 to July 2026.</dd>
