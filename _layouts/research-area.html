@@ -49,6 +49,7 @@ layout: default
 {% assign topics_taken = area.open_topics | where: "status", "taken" %}
 <h2 id="topics">{% if lang == 'id' %}Topik TA{% else %}Thesis topics{% endif %}</h2>
 
+<p class="finder-entry"><a href="/{{ lang }}/research/topics/">{% if lang == "id" %}Cari topik skripsi lintas bidang{% else %}Find topics across research areas{% endif %} →</a></p>
 <div class="pub-filter topic-filter" role="group" aria-label="{% if lang == 'id' %}Saring menurut status{% else %}Filter by status{% endif %}">
   <button data-filter="all" class="active" type="button" aria-pressed="true">{% if lang == 'id' %}Semua{% else %}All{% endif %} ({{ area.open_topics.size }})</button>
   {% if topics_open.size > 0 %}<button data-filter="open" type="button" aria-pressed="false">{% if lang == 'id' %}Terbuka{% else %}Open{% endif %} ({{ topics_open.size }})</button>{% endif %}

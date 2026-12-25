@@ -14,6 +14,8 @@ repositori UPH; versi makalah terpublikasi, kalau ada, ditautkan terpisah. Kalau
 alumni dan ingin dimasukkan (atau dikoreksi), silakan email saya.
 </p>
 
+<p class="finder-entry"><a href="/id/research/topics/">Cari topik skripsi →</a></p>
+
 <div class="pub-filter student-filter" role="group" aria-label="Saring menurut bidang riset">
   <button data-filter="all" class="active" type="button" aria-pressed="true">Semua ({{ site.students.size }})</button>
   {% for a in site.data.research.areas %}{% assign n = site.students | where: "area", a.id %}{% if n.size > 0 %}<button data-filter="{{ a.id }}" type="button" aria-pressed="false">{% include area-label.html area=a.id lang="id" %} ({{ n.size }})</button>{% endif %}{% endfor %}

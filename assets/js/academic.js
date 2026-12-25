@@ -6,6 +6,10 @@
     !["", "teaching", "research", "publications", "students", "demos", "blog"].includes(menu)
   )
     return;
+  if (menu === "research" && slug === "topics") {
+    document.body.classList.add("academic");
+    return;
+  }
   const base = "/" + lang + "/",
     t = (id, en) => (lang === "id" ? id : en);
   const q = (s) => document.querySelector(s),

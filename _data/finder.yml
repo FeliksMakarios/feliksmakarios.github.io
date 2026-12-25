@@ -1,0 +1,17 @@
+levels:
+  basic: {en: Beginner, id: Pemula}
+  mid: {en: Intermediate, id: Menengah}
+  high: {en: Advanced, id: Lanjut}
+skills:
+  python: {en: Python, id: Python}
+  data: {en: Data analysis, id: Analisis data}
+  ml: {en: Machine learning, id: Machine learning}
+  dl: {en: Deep learning, id: Deep learning}
+  torch: {en: PyTorch, id: PyTorch}
+  hf: {en: Hugging Face, id: Hugging Face}
+  nlp: {en: NLP, id: NLP}
+  transformers: {en: Transformers, id: Transformers}
+  llm: {en: LLMs, id: LLM}
+  corpus: {en: Linguistics, id: Linguistik}
+  audit: {en: Data audits, id: Audit data}
+  stats: {en: Statistics, id: Statistika}

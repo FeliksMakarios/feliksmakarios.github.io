@@ -60,6 +60,32 @@ def check_pages(page, lang):
     page.locator('.map-leaf a').first.click()
     assert page.is_visible(papers[0])
     assert sorted(papers) == sorted('#' + item for item in page.locator('.pub-item[id^="pub-"]').evaluate_all('(items) => items.map(i => i.id)'))
+    page.goto(f'/{lang}/research/')
+    page.click('.finder-entry a')
+    choices = page.locator('#choices details:visible')
+    total = choices.count()
+    assert total > 0
+    assert page.locator('#choices details[data-level=""], #choices details[data-skills=""]').count() == 0
+    page.check('[value=low-resource-languages]')
+    assert 0 < choices.count() < total
+    page.check('[value=python]')
+    page.check('[value=corpus]')
+    assert '2/2' in choices.first.locator('.finder-match').inner_text()
+    page.fill('#keywords', 'batak toba')
+    page.select_option('#level', 'mid')
+    assert choices.count() > 0
+    assert choices.evaluate_all("""items => items.every(d =>
+        d.dataset.area === 'low-resource-languages' && d.dataset.level === 'mid' &&
+        d.textContent.toLowerCase().includes('batak toba'))""")
+    page.fill('#keywords', 'zzzzzz0000')
+    assert page.is_visible('#no-topics')
+    page.click('#preferences button[type=reset]')
+    page.wait_for_selector('#no-topics', state='hidden')
+    assert choices.count() == total
+    choices.first.locator('summary').focus()
+    page.keyboard.press('Enter')
+    choices.first.locator('a').first.click()
+    assert page.is_visible('.topic-item[data-status="open"] details[open] .topic-body')
     page.goto(f'/{lang}/students/')
     page.click('.rail-toggle')
     assert sum(map(int, page.locator('.field-bar b').all_text_contents())) == page.locator('.student-item').count()

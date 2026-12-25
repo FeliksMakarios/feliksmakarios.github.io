@@ -15,6 +15,8 @@ exist, are linked separately. If you are a past student and want to be listed
 (or corrected), please email me.
 </p>
 
+<p class="finder-entry"><a href="/en/research/topics/">Find a thesis topic →</a></p>
+
 <div class="pub-filter student-filter" role="group" aria-label="Filter by research area">
   <button data-filter="all" class="active" type="button" aria-pressed="true">All ({{ site.students.size }})</button>
   {% for a in site.data.research.areas %}{% assign n = site.students | where: "area", a.id %}{% if n.size > 0 %}<button data-filter="{{ a.id }}" type="button" aria-pressed="false">{% include area-label.html area=a.id lang="en" %} ({{ n.size }})</button>{% endif %}{% endfor %}
