@@ -35,7 +35,7 @@
       <span class="brand-role">{{ tagline }}</span>
     </a>
 
-    <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <nav class="site-nav" id="site-nav" aria-label="{% if lang == 'id' %}Utama{% else %}Primary{% endif %}">
       <a href="/{{ lang }}/" {% if page.url == '/en/' or page.url == '/id/' %}aria-current="page"{% endif %}>{{ nav_home }}</a>
       <a href="/{{ lang }}/teaching/" {% if page.url contains '/teaching' %}aria-current="page"{% endif %}>{{ nav_teaching }}</a>
       <a href="/{{ lang }}/research/" {% if page.url contains '/research' %}aria-current="page"{% endif %}>{{ nav_research }}</a>

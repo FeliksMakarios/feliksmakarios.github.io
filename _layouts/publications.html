@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{{ content }}
+{% if page.lang == 'id' %}
+  {% assign filter_label = 'Saring menurut bidang riset' %}
+  {% assign all_label = 'Semua' %}
+  {% assign singular = 'publikasi' %}
+  {% assign plural = 'publikasi' %}
+{% else %}
+  {% assign filter_label = 'Filter by area' %}
+  {% assign all_label = 'All' %}
+  {% assign singular = 'publication' %}
+  {% assign plural = 'publications' %}
+{% endif %}
+<div class="pub-filter" role="group" aria-label="{{ filter_label }}">
+  <button data-filter="all" class="active" type="button" aria-pressed="true">{{ all_label }} ({{ site.publications.size }})</button>
+  {% for area in site.data.research.areas %}
+    {% assign matches = site.publications | where: "area", area.id %}
+    {% if matches.size > 0 %}
+      <button data-filter="{{ area.id }}" type="button" aria-pressed="false">{% include area-label.html area=area.id lang=page.lang %} ({{ matches.size }})</button>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% assign pubs = site.publications | sort: "year" | reverse %}
+{% assign years = pubs | map: "year" | uniq %}
+<div class="pub-timeline">
+  {% for year in years %}
+    {% assign year_pubs = pubs | where: "year", year %}
+    <details class="year-group"{% if forloop.first %} open{% endif %}>
+      <summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count" data-one="{{ singular }}" data-many="{{ plural }}">{{ year_pubs.size }} {% if year_pubs.size == 1 %}{{ singular }}{% else %}{{ plural }}{% endif %}</span></summary>
+      <ul class="pub-list">
+        {% for pub in year_pubs %}
+          <li class="pub-item" data-area="{{ pub.area }}">
+            <div class="pub-title">{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}" target="_blank" rel="noopener external">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+            <div class="pub-authors">{{ pub.authors | join: ", " | replace: "F.V.P. Samosir", "<strong>F.V.P. Samosir</strong>" }}</div>
+            <div class="pub-meta">
+              <span class="venue-badge venue-{{ pub.venue_type }}">
+                {%- if page.lang == 'id' -%}
+                  {%- case pub.venue_type -%}
+                    {%- when 'journal' -%}Jurnal
+                    {%- when 'conference' -%}Konferensi
+                    {%- else -%}{{ pub.venue_type | capitalize }}
+                  {%- endcase -%}
+                {%- else -%}{{ pub.venue_type | capitalize }}{%- endif -%}
+              </span><span class="pub-venue">{{ pub.venue }}</span>
+            </div>
+            {% include pub-extras.html pub=pub lang=page.lang %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</div>
+{% include pubs-jsonld.html pubs=pubs %}
+<script src="/assets/js/publications.js" defer></script>

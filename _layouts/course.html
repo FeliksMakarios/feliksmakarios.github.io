@@ -37,6 +37,10 @@ layout: default
 
 {% if course.desc %}<p class="lead">{{ course.desc[lang] }}</p>{% endif %}
 
+{% if course.slug == 'natural-language-processing' %}
+  <p><a href="/demos/visualisasi-interaktif-nlp/">{% if lang == 'id' %}Galeri visualisasi interaktif NLP{% else %}Interactive NLP visualizations (in Indonesian){% endif %}</a></p>
+{% endif %}
+
 <h2 id="now">{{ t_now }}</h2>
 {% if current.size > 0 %}
   {% for o in current %}

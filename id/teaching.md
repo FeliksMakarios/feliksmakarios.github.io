@@ -3,7 +3,7 @@ layout: default
 permalink: /id/teaching/
 lang: id
 slug: teaching
-description: "Mata kuliah yang diampu Feliks Samosir di Program Studi Informatika Universitas Pelita Harapan, dari dasar komputasi hingga pemelajaran mesin dan NLP, beserta RPS dan materinya."
+description: "Daftar mata kuliah Informatika yang diampu Feliks Samosir di Universitas Pelita Harapan, riwayat semester, dan materi publik yang tersedia."
 title: Pengajaran
 subtitle: "Mata kuliah di UPH Informatika"
 ---
@@ -12,7 +12,7 @@ subtitle: "Mata kuliah di UPH Informatika"
 
 <h2 id="courses">Mata kuliah</h2>
 
-<p>Setiap mata kuliah punya halaman sendiri. Materinya disusun per semester: RPS, slide bahan kuliah, kuis dan ujian, tugas dan proyek mahasiswa, serta foto-foto.</p>
+<p>Pilih mata kuliah untuk melihat riwayat semester. RPS dan materi publik ditautkan jika tersedia.</p>
 
 {% for group in site.data.teaching.groups %}
 <h3>{{ group.label.id }}</h3>
