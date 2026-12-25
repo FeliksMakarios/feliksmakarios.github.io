@@ -23,14 +23,14 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
 
 ## Tentang saya
 
-<p class="lead">Saya dosen tetap di Fakultas AI dan Data Science, Universitas Pelita Harapan (UPH), Tangerang. Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili, terutama bahasa lokal minim sumber daya seperti Batak Toba. Saat ini saya memimpin riset Batak Toba tahap kedua yang didanai hibah internal UPH.</p>
+<p class="lead">Saya dosen tetap di Fakultas AI dan Data Science, Universitas Pelita Harapan (UPH), Tangerang. Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili, terutama bahasa lokal minim sumber daya seperti Batak Toba. Saat ini saya memimpin <a href="https://nlptoba.org/">riset Batak Toba tahap kedua</a> yang didanai hibah internal UPH.</p>
 
 <dl class="about-facts">
   <dt>Riset</dt>
   <dd>Empat area: NLP spesifik domain untuk teks Indonesia khusus, bahasa-bahasa lokal Indonesia minim sumber daya, bias dan keadilan pada set data serta model NLP Indonesia, dan pemelajaran mesin terapan untuk data dunia nyata. Riset Batak Toba tahap pertama membangun <a href="https://github.com/FeliksMakarios/batak-toba-korpus">korpus multi-domain Batak Toba</a>; tahap kedua yang sedang berjalan menyusun pedoman anotasi Universal Dependencies untuk Batak Toba. Pada 2026 saya mengikuti program SEACrowd Apprentice dan ikut mengembangkan <a href="https://github.com/cppmai1103/CoRaL">CoRaL</a>, kerangka kerja kurasi data multi-dimensi untuk korpus pelatihan bahasa minim sumber daya, bersama kolaborator di <a href="https://seacrowd.org/apprenticeship">SEACrowd</a>. Rinciannya ada di halaman <a href="/id/research/">Riset</a>.</dd>
 
   <dt>Pengajaran</dt>
-  <dd>{% include current-courses.html %}Sejak 2023 saya mengampu mata kuliah lintas kurikulum Informatika S1. Lihat riwayat semester dan materi publik yang tersedia di halaman <a href="/id/teaching/">Pengajaran</a>.
+  <dd>{% include current-courses.html %}Sejak 2023 saya mengampu mata kuliah lintas kurikulum Informatika S1. Lihat riwayat semester dan materi publik yang tersedia di halaman <a href="/id/teaching/">Pengajaran</a>. Di <a href="https://feliksmakarios.github.io/kupasai/">KupasAI</a>, Anda bisa mencoba visualisasi interaktif untuk mempelajari AI dan sains data.
     <details class="about-more"><summary>Semua mata kuliah sejak 2023</summary>
       <p><strong>Mata kuliah dasar:</strong> Pengantar Informatika &amp; Komputasi, Organisasi &amp; Arsitektur Komputer, Pemodelan Berorientasi Objek, Sistem Basis Data, dan Pengembangan Piranti Lunak.</p>
       <p><strong>Data science dan kecerdasan buatan:</strong> Pengantar Data Science, Pengantar Kecerdasan Buatan, Pengantar Pemelajaran Mesin, Pemelajaran Mesin Lanjut, Studio Pengembangan Aplikasi Data Science, dan Pemrosesan Bahasa Alami.</p>

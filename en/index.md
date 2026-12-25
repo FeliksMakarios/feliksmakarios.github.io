@@ -23,14 +23,14 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
 
 ## About
 
-<p class="lead">I am a full-time lecturer in the Faculty of AI and Data Science, Universitas Pelita Harapan (UPH), Tangerang, Indonesia. My research investigates what fails when mainstream NLP and machine learning systems encounter underrepresented Indonesian contexts, especially low-resource local languages such as Batak Toba. I currently lead the second phase of the Batak Toba project, funded by a UPH internal grant.</p>
+<p class="lead">I am a full-time lecturer in the Faculty of AI and Data Science, Universitas Pelita Harapan (UPH), Tangerang, Indonesia. My research investigates what fails when mainstream NLP and machine learning systems encounter underrepresented Indonesian contexts, especially low-resource local languages such as Batak Toba. I currently lead <a href="https://nlptoba.org/">the second phase of the Batak Toba project</a>, funded by a UPH internal grant.</p>
 
 <dl class="about-facts">
   <dt>Research</dt>
   <dd>Four areas: domain-specific NLP for specialized Indonesian text, low-resource Indonesian local languages, bias and fairness in Indonesian NLP datasets and models, and applied machine learning for real-world data. A first phase of the Batak Toba work built a <a href="https://github.com/FeliksMakarios/batak-toba-korpus">multi-domain Batak Toba corpus</a>; the ongoing second phase is drafting Universal Dependencies annotation guidelines for the language. In 2026 I took part in the SEACrowd Apprentice program, co-developing <a href="https://github.com/cppmai1103/CoRaL">CoRaL</a>, a multi-dimensional data curation framework for low-resource language training corpora, with collaborators at <a href="https://seacrowd.org/apprenticeship">SEACrowd</a>. Details are on the <a href="/en/research/">Research</a> page.</dd>
 
   <dt>Teaching</dt>
-  <dd>{% include current-courses.html %}Since 2023 I have taught across the undergraduate Informatics curriculum. See semester history and available public resources on the <a href="/en/teaching/">Teaching</a> page.
+  <dd>{% include current-courses.html %}Since 2023 I have taught across the undergraduate Informatics curriculum. See semester history and available public resources on the <a href="/en/teaching/">Teaching</a> page. Explore AI and data science concepts through interactive visualizations in Indonesian on <a href="https://feliksmakarios.github.io/kupasai/">KupasAI</a>.
     <details class="about-more"><summary>All courses since 2023</summary>
       <p><strong>Foundations:</strong> Introduction to Informatics &amp; Computing, Computer Organization &amp; Architecture, Object-Oriented Modeling, Database Systems, and Software Development.</p>
       <p><strong>Data science and AI:</strong> Introduction to Data Science, Introduction to Artificial Intelligence, Introduction to Machine Learning, Advanced Machine Learning, Data Science Application Development Studio, and Natural Language Processing.</p>
