@@ -11,7 +11,7 @@ layout: default
 {% if area.projects %}
 <h2>{% if lang == 'id' %}Proyek{% else %}Projects{% endif %}</h2>
 {% for project in area.projects %}
-  <div class="project-block project-{{ project.status | default: 'ongoing' }}">
+  <div id="project-{{ forloop.index }}" class="project-block project-{{ project.status | default: 'ongoing' }}">
     <h3>{{ project.title[lang] }}</h3>
     <p class="project-meta">{% if project.status == 'completed' %}<span class="tag tag-completed">{% if lang == 'id' %}Selesai{% else %}Completed{% endif %}</span>{% else %}<span class="tag tag-ongoing">{% if lang == 'id' %}Berjalan{% else %}Ongoing{% endif %}</span>{% endif %}{% assign p_funding = project.funding %}{% assign p_period = project.period %}{% if lang == 'id' %}{% assign p_funding = p_funding | replace: "UPH Internal Grant", "Hibah Internal UPH" %}{% assign p_period = p_period | replace: " to ", " sampai " | replace: "May", "Mei" | replace: "June", "Juni" | replace: "July", "Juli" | replace: "Aug", "Agu" | replace: "Oct", "Okt" | replace: "Dec", "Des" %}{% endif %}{% if p_funding %}{{ p_funding }} · {% endif %}{{ p_period }} · <em>{{ project.role[lang] }}</em></p>
     <p>{{ project.description[lang] }}</p>
@@ -58,7 +58,7 @@ layout: default
 
 <ul class="topic-list">
   {% for topic in area.open_topics %}
-    <li class="topic-item" data-status="{{ topic.status }}">
+    <li class="topic-item" id="topic-{{ forloop.index }}" data-status="{{ topic.status }}">
       <details>
         <summary>
           <span class="tag tag-{{ topic.status }}">

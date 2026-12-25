@@ -47,9 +47,39 @@ def check_pages(page, lang):
     assert not page.is_visible('.rail')
     page.click('.rail-toggle')
     assert page.is_visible('.rail a[href="/demos/visualisasi-interaktif-nlp/"]')
+    page.goto(f'/{lang}/research/#community-engagement')
+    assert page.is_visible('.rail #community-engagement')
+    assert page.locator('.rail .research-extra').count() == 2
+    page.goto(f'/{lang}/students/')
+    page.click('.rail-toggle')
+    assert sum(map(int, page.locator('.field-bar b').all_text_contents())) == page.locator('.student-item').count()
+    field = page.locator('.field-bar').first
+    field.click()
+    assert page.locator('.student-item:visible').count() == int(field.locator('b').text_content())
+    page.keyboard.press('/')
+    page.fill('#search-text', 'Samosir')
+    page.select_option('.site-search select','paper')
+    page.locator('.search-results a').first.click()
+    page.wait_for_selector('.pub-item:target:visible')
+    page.click('.search-trigger')
+    page.fill('#search-text','Batak Toba')
+    page.select_option('.site-search select','topic')
+    page.locator('.search-results a').first.click()
+    page.wait_for_selector('.topic-item:target details[open]')
+    assert page.locator('.footer-links a[href^="mailto:"]').inner_text() == 'Email'
     page.goto(f'/{lang}/publications/?area=unknown')
     assert page.locator('[data-filter=all]').get_attribute('aria-pressed') == 'true'
     assert page.locator('.pub-item').count() > 0
+    assert page.locator('.pub-timeline details[open]').count() == 0
+    assert sum(map(int, page.locator('.year-bar b').all_text_contents())) == page.locator('.pub-item').count()
+    page.fill('#pub-query', 'nonexistent-example-xyz')
+    assert page.locator('.pub-item:visible').count() == 0
+    page.fill('#pub-query', 'Samosir')
+    page.select_option('#pub-type', 'journal')
+    page.select_option('#pub-year', index=1)
+    assert page.locator('.pub-item:visible:not([data-type=journal])').count() == 0
+    assert 'q=Samosir' in page.url and 'type=journal' in page.url
+    page.click('.explore button')
     for button in page.locator('.pub-filter button:not([data-filter=all])').all():
         area = button.get_attribute('data-filter')
         button.click()
@@ -58,8 +88,8 @@ def check_pages(page, lang):
         assert f'({count})' in button.inner_text()
     page.click('[data-filter=low-resource-languages]')
     page.click('.rail-toggle')
-    assert page.locator('.sidebox:first-child a').count() == page.locator('.year-group:visible').count()
-    page.locator('.sidebox:first-child a').first.click()
+    assert page.locator('.year-bar:enabled').count() == page.locator('.year-group:visible').count()
+    page.locator('.year-bar:enabled').first.click()
     assert page.locator('.year-group:focus').count() == 1
     page.reload()
     page.click(f'.lang-switch a[hreflang={other}]')
@@ -70,7 +100,8 @@ def check_pages(page, lang):
     page.go_back()
     assert page.is_visible('[data-area=low-resource-languages]')
     page.go_forward()
-    assert page.is_visible('.year-group:first-child .pub-item')
+    assert not page.is_visible('.year-group:first-child .pub-item')
+    page.locator('.year-summary').first.click()
 
     page.locator('.pub-cite:visible summary').first.click()
     copy = page.locator('.copy-bib:visible').first

@@ -35,14 +35,13 @@ My research studies what breaks when mainstream NLP and machine learning systems
   {% endfor %}
 </div>
 
+<section class="research-extra">
 <h2>Across all areas</h2>
 
 <p>For the complete list of published work, see <a href="/en/publications/">Publications</a>. For students I've supervised and am currently supervising, see <a href="/en/students/">Students</a>.</p>
+</section>
 
-<div class="callout">
-  <p><strong>Looking for a thesis supervisor?</strong> Each research area's detail page lists open topics. Send me an email with your CV, transcript, and a short paragraph on why a particular topic appeals to you.</p>
-</div>
-
+<section class="research-extra">
 <h2 id="community-engagement">Community Engagement</h2>
 
 <p>
@@ -55,5 +54,6 @@ community organizations, focused on basic digital literacy and educational techn
 {% assign years = items | map: "year" | uniq %}
 
 <div class="pub-timeline">
-{% for year in years %}{% assign year_items = items | where: "year", year %}<details class="year-group"><summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count">{{ year_items.size }} {% if year_items.size == 1 %}entry{% else %}entries{% endif %}</span></summary><ul class="pub-list">{% for item in year_items %}<li class="pub-item"><div class="pub-title">{{ item.title }}</div><div class="pub-authors">{{ item.authors | join: ", " }}</div><div class="pub-meta"><span class="venue-badge venue-{{ item.venue_type }}">{{ item.venue_type | capitalize }}</span><span class="pub-venue">{{ item.venue }}</span></div>{% if item.description_en %}<p class="pub-description">{{ item.description_en }}</p>{% endif %}{% if item.target_en %}<p class="pub-target"><em>Target audience:</em> {{ item.target_en }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
+{% for year in years %}{% assign year_items = items | where: "year", year %}<details class="year-group"><summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count">{{ year_items.size }} {% if year_items.size == 1 %}entry{% else %}entries{% endif %}</span></summary><ul class="pub-list">{% for item in year_items %}<li class="pub-item" id="service-{{ item.slug }}"><div class="pub-title">{{ item.title }}</div><div class="pub-authors">{{ item.authors | join: ", " }}</div><div class="pub-meta"><span class="venue-badge venue-{{ item.venue_type }}">{{ item.venue_type | capitalize }}</span><span class="pub-venue">{{ item.venue }}</span></div>{% if item.description_en %}<p class="pub-description">{{ item.description_en }}</p>{% endif %}{% if item.target_en %}<p class="pub-target"><em>Target audience:</em> {{ item.target_en }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
 </div>
+</section>

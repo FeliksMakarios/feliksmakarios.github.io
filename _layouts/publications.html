@@ -25,14 +25,28 @@ layout: default
 
 {% assign pubs = site.publications | sort: "year" | reverse %}
 {% assign years = pubs | map: "year" | uniq %}
+<div class="explore" hidden>
+  <input type="search" id="pub-query" aria-label="{% if page.lang == 'id' %}Cari publikasi{% else %}Search publications{% endif %}" placeholder="{% if page.lang == 'id' %}Judul, penulis, DOI…{% else %}Title, author, DOI…{% endif %}">
+  <select id="pub-year" aria-label="{% if page.lang == 'id' %}Tahun{% else %}Year{% endif %}">
+    <option value="">{% if page.lang == 'id' %}Semua tahun{% else %}All years{% endif %}</option>
+    {% for year in years %}<option>{{ year }}</option>{% endfor %}
+  </select>
+  <select id="pub-type" aria-label="{% if page.lang == 'id' %}Jenis publikasi{% else %}Publication type{% endif %}">
+    <option value="">{% if page.lang == 'id' %}Semua jenis{% else %}All types{% endif %}</option>
+    {% assign types = pubs | map: "venue_type" | uniq %}
+    {% for type in types %}<option value="{{ type }}">{% if page.lang == 'id' and type == 'journal' %}Jurnal{% elsif page.lang == 'id' and type == 'conference' %}Konferensi{% else %}{{ type | capitalize }}{% endif %}</option>{% endfor %}
+  </select>
+  <span role="status"></span>
+  <button type="button">{% if page.lang == 'id' %}Atur ulang{% else %}Reset{% endif %}</button>
+</div>
 <div class="pub-timeline">
   {% for year in years %}
     {% assign year_pubs = pubs | where: "year", year %}
-    <details class="year-group"{% if forloop.first %} open{% endif %}>
+    <details class="year-group" data-year="{{ year }}">
       <summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count" data-one="{{ singular }}" data-many="{{ plural }}">{{ year_pubs.size }} {% if year_pubs.size == 1 %}{{ singular }}{% else %}{{ plural }}{% endif %}</span></summary>
       <ul class="pub-list">
         {% for pub in year_pubs %}
-          <li class="pub-item" data-area="{{ pub.area }}">
+          <li class="pub-item" id="pub-{{ pub.slug }}" data-type="{{ pub.venue_type }}" data-area="{{ pub.area }}">
             <div class="pub-title">{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}" target="_blank" rel="noopener external">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
             <div class="pub-authors">{{ pub.authors | join: ", " | replace: "F.V.P. Samosir", "<strong>F.V.P. Samosir</strong>" }}</div>
             <div class="pub-meta">

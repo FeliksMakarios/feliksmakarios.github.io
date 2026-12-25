@@ -25,7 +25,7 @@ alumni dan ingin dimasukkan (atau dikoreksi), silakan email saya.
 {% if current and current.size > 0 %}
 <ul class="student-list">
   {% for s in current %}
-    <li class="student-item" data-area="{{ s.area }}">
+    <li class="student-item" id="student-{{ s.slug }}" data-area="{{ s.area }}">
       <div class="student-header">
         <span class="student-name">{{ s.name }}</span>
         {% if s.cohort and s.cohort != "" %}<span class="student-cohort">Angkatan {{ s.cohort }}</span>{% endif %}
@@ -41,11 +41,7 @@ alumni dan ingin dimasukkan (atau dikoreksi), silakan email saya.
 </ul>
 <p class="muted-note current-empty" hidden>Belum ada mahasiswa bimbingan aktif di bidang ini.</p>
 {% else %}
-<div class="callout">
-  <p>Saat ini belum ada mahasiswa bimbingan aktif karena angkatan terakhir sudah sidang pada 2026.
-  Saya sedang menerima mahasiswa skripsi baru. Silakan lihat topik yang terbuka di tiap halaman
-  <a href="/id/research/">bidang riset</a>, lalu kirim email kalau ada yang menarik buat kamu.</p>
-</div>
+<p class="muted-note">Belum ada mahasiswa bimbingan aktif.</p>
 {% endif %}
 
 <h2>Alumni</h2>
@@ -54,7 +50,7 @@ alumni dan ingin dimasukkan (atau dikoreksi), silakan email saya.
 {% if alumni and alumni.size > 0 %}
 {% assign alumni_years = alumni | map: "year_graduated" | uniq %}
 <div class="alumni-timeline">
-{% for year in alumni_years %}{% assign year_alumni = alumni | where: "year_graduated", year | sort: "name" %}<details class="year-group"><summary class="year-summary"><span class="year-label">Lulus {{ year }}</span><span class="year-count" data-one="alumni" data-many="alumni">{{ year_alumni.size }} alumni</span></summary><ul class="student-list alumni-list">{% for s in year_alumni %}<li class="student-item" data-area="{{ s.area }}"><div class="student-header"><span class="student-name">{{ s.name }}</span>{% if s.cohort and s.cohort != "" %}<span class="student-cohort">Angkatan {{ s.cohort }}</span>{% endif %}</div><p class="student-title">{{ s.title.id }}</p><div class="student-meta">{% if s.area and s.area != "" %}<a href="/id/research/{{ s.area }}/" class="tag tag-area">{% include area-label.html area=s.area lang="id" %}</a>{% endif %}{% for pub_slug in s.publications %}{% assign pub = site.publications | where: "slug", pub_slug | first %}{% if pub %}{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}" target="_blank" rel="noopener external" class="tag tag-pub" title="{{ pub.title | escape }}">Terpublikasi · {{ pub.year }} ↗</a>{% else %}<span class="tag tag-pub" title="{{ pub.title | escape }}">Terpublikasi · {{ pub.year }}</span>{% endif %}{% endif %}{% endfor %}{% if s.thesis_url and s.thesis_url != "" %}<a href="{{ s.thesis_url }}" target="_blank" rel="noopener external" class="tag tag-thesis">Skripsi · {{ s.year_graduated }} ↗</a>{% endif %}</div>{% if s.current_role %}<p class="student-role"><em>Saat ini:</em> {{ s.current_role }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
+{% for year in alumni_years %}{% assign year_alumni = alumni | where: "year_graduated", year | sort: "name" %}<details class="year-group"><summary class="year-summary"><span class="year-label">Lulus {{ year }}</span><span class="year-count" data-one="alumni" data-many="alumni">{{ year_alumni.size }} alumni</span></summary><ul class="student-list alumni-list">{% for s in year_alumni %}<li class="student-item" id="student-{{ s.slug }}" data-area="{{ s.area }}"><div class="student-header"><span class="student-name">{{ s.name }}</span>{% if s.cohort and s.cohort != "" %}<span class="student-cohort">Angkatan {{ s.cohort }}</span>{% endif %}</div><p class="student-title">{{ s.title.id }}</p><div class="student-meta">{% if s.area and s.area != "" %}<a href="/id/research/{{ s.area }}/" class="tag tag-area">{% include area-label.html area=s.area lang="id" %}</a>{% endif %}{% for pub_slug in s.publications %}{% assign pub = site.publications | where: "slug", pub_slug | first %}{% if pub %}{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}" target="_blank" rel="noopener external" class="tag tag-pub" title="{{ pub.title | escape }}">Terpublikasi · {{ pub.year }} ↗</a>{% else %}<span class="tag tag-pub" title="{{ pub.title | escape }}">Terpublikasi · {{ pub.year }}</span>{% endif %}{% endif %}{% endfor %}{% if s.thesis_url and s.thesis_url != "" %}<a href="{{ s.thesis_url }}" target="_blank" rel="noopener external" class="tag tag-thesis">Skripsi · {{ s.year_graduated }} ↗</a>{% endif %}</div>{% if s.current_role %}<p class="student-role"><em>Saat ini:</em> {{ s.current_role }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
 </div>
 {% else %}
 <p class="muted-note">Belum ada alumni terdaftar.</p>

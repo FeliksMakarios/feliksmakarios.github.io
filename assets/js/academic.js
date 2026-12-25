@@ -157,35 +157,97 @@
     const b = box(t("Proyek dan publikasi", "Projects and publications"));
     link(b, "https://nlptoba.org/", "NLP Batak Toba");
     link(b, "https://github.com/cppmai1103/CoRaL", "CoRaL");
-    link(b, base + "publications/", t("Daftar publikasi", "Publication list"));
+    if (slug) link(b, base + "publications/", t("Daftar publikasi", "Publication list"));
+    else
+      all(".research-extra").forEach((section) => {
+        section.classList.add("sidebox");
+        side.append(section);
+      });
   } else if (menu === "publications" || menu === "students") {
-    // Read the counts after the original page filters have updated them.
-    const pub = menu === "publications",
-      b = box(
-        pub ? t("Tahun publikasi", "Publication year") : t("Tahun kelulusan", "Graduation year"),
+    const pub = menu === "publications";
+    if (pub) {
+      const panel = box(t("Publikasi per tahun", "Publications by year"));
+      const chart = node("div", "pub-chart");
+      panel.append(chart);
+      const years = all(".pub-timeline .year-group").reverse();
+      function draw() {
+        const max = Math.max(1, ...years.map((g) => Number(g.dataset.count)));
+        const ceiling = max <= 4 ? max : Math.ceil(max / 2) * 2;
+        const ticks = node("div", "ticks");
+        const columns = node("div", "columns-plot");
+        chart.replaceChildren(ticks, columns);
+        for (let i = 0; i <= ceiling; i += ceiling <= 4 ? 1 : ceiling / 2) {
+          const tick = node("span", "", String(i));
+          tick.style.bottom = (100 * i) / ceiling + "%";
+          ticks.append(tick);
+        }
+        years.forEach((group) => {
+          const n = Number(group.dataset.count);
+          const button = node("button", "year-bar");
+          button.type = "button";
+          button.disabled = !n;
+          button.setAttribute(
+            "aria-label",
+            group.dataset.year + " · " + group.querySelector(".year-count").textContent,
+          );
+          const bar = node("span", "bar");
+          bar.style.height = (100 * n) / ceiling + "%";
+          bar.append(node("b", "", String(n)));
+          button.append(bar, node("span", "axis-year", group.dataset.year));
+          button.onclick = () => jump(group);
+          columns.append(button);
+        });
+      }
+      document.addEventListener("publications-filtered", draw);
+      draw();
+    } else {
+      const panel = box(t("Skripsi per bidang", "Theses by research area"));
+      const students = all(".student-item");
+      const filters = all(".student-filter button");
+      const entries = filters
+        .slice(1)
+        .map((filter) => ({
+          filter,
+          label: filter.textContent.replace(/\s*\(\d+\)\s*$/, ""),
+          count: students.filter((s) => s.dataset.area === filter.dataset.filter).length,
+        }))
+        .sort((a, b) => b.count - a.count);
+      const plot = node("div", "theses");
+      panel.append(plot);
+      plot.append(
+        node(
+          "p",
+          "scope",
+          students.length +
+            t(" skripsi · mahasiswa aktif dan alumni", " theses · current students and alumni"),
+        ),
       );
-    const years = all(".primary .year-group");
-    function update() {
-      b.querySelectorAll("a,p").forEach((a) => a.remove());
-      years
-        .filter((g) => g.style.display !== "none")
-        .forEach((g) =>
-          shortcut(
-            b,
-            g,
-            g.querySelector(".year-label").textContent +
-              " · " +
-              g.querySelector(".year-count").textContent,
-          ),
+      for (const { filter, label, count } of entries) {
+        const button = node("button", "field-bar");
+        button.type = "button";
+        button.dataset.area = filter.dataset.filter;
+        const track = node("span", "track"),
+          bar = node("span", "bar");
+        bar.style.width = (100 * count) / Math.max(1, entries[0].count) + "%";
+        track.append(bar);
+        button.append(node("span", "", label), node("b", "", String(count)), track);
+        button.onclick = () => {
+          (filter.classList.contains("active") ? filters[0] : filter).click();
+          if (matchMedia("(max-width:970px)").matches) jump(q(".student-filter"));
+        };
+        plot.append(button);
+      }
+      function sync() {
+        const selected = q(".student-filter .active").dataset.filter;
+        all(".field-bar").forEach((b) =>
+          b.setAttribute("aria-pressed", String(b.dataset.area === selected)),
         );
-      if (!b.querySelector("a"))
-        b.append(
-          node(
-            "p",
-            "callout",
-            t("Belum ada alumni dalam bidang ini.", "No alumni in this area yet."),
-          ),
-        );
+        all(".alumni-timeline .year-group").forEach((g) => {
+          g.open = selected !== "all" && g.style.display !== "none";
+        });
+      }
+      q(".student-filter").addEventListener("click", sync);
+      sync();
     }
     const related = box(
       pub ? t("Profil akademik", "Academic profiles") : t("Bimbingan", "Supervision"),
@@ -201,9 +263,6 @@
         t("Informasi bimbingan", "Supervision information"),
       );
     }
-    if (pub) window.addEventListener("popstate", update);
-    update();
-    q(".pub-filter").addEventListener("click", () => queueMicrotask(update));
   } else if (menu === "demos" || menu === "blog") {
     const demo = menu === "demos",
       b = box(demo ? t("Pilih demo", "Jump to demo") : t("Daftar tulisan", "Article index"));
@@ -247,8 +306,29 @@
       else cols.append(side);
     };
     mobile.addEventListener("change", adjust);
+    if (menu === "research" && !slug) {
+      button.textContent = t("Pintasan riset dan pengabdian", "Research and engagement");
+    }
     adjust();
   }
 
   document.body.classList.add("academic");
+
+  // Search results and incoming links can point into collapsed sections.
+  function reveal() {
+    const el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    if (side.contains(el) && menu) q(".rail-toggle").setAttribute("aria-expanded", "true");
+    for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches("details")) parent.open = true;
+    }
+    if (el.matches(".topic-item,.news-item")) el.querySelector("details").open = true;
+    if (el.closest(".about-facts dd")) {
+      const idx = all(".about-facts dd").indexOf(el.closest("dd"));
+      all(".profile-topics button")[idx]?.click();
+    }
+    jump(el);
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
 })();

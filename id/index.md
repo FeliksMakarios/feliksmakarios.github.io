@@ -63,23 +63,12 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
 {% assign news_by_year = news | group_by_exp: "item", "item.date_str | append: '' | slice: 0, 4" %}
 
 <div class="news-timeline">
-{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} entri</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Tampilkan {{ rest }} kabar sebelumnya</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
+{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} entri</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Tampilkan {{ rest }} kabar sebelumnya</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
 </div>
 {% else %}
 <p class="muted-note">Belum ada kabar terbaru.</p>
 {% endif %}
 
-## Mencari dosen pembimbing TA?
+## Kolaborasi riset
 
-Kalau kamu mahasiswa Informatika UPH yang tertarik di NLP atau pemelajaran mesin terapan, silakan lihat <a href="/id/research/">bidang riset saya</a>.
-Tiap halaman detail bidang mencantumkan topik TA yang terbuka; silakan email saya untuk diskusi ide.
-
-{% assign open_topics = 0 %}{% for a in site.data.research.areas %}{% assign o = a.open_topics | where: "status", "open" %}{% assign open_topics = open_topics | plus: o.size %}{% endfor %}
-<div class="callout">
-  <p><strong>Sedang terbuka untuk:</strong> bimbingan skripsi di keempat bidang riset saya, dengan
-  {{ open_topics }} topik yang masih terbuka saat ini. Contohnya NLP untuk bahasa minim sumber daya apa pun, termasuk
-  bahasa daerah Indonesia seperti Batak Toba, Jawa, atau Sunda (misalnya anotasi Universal Dependencies, evaluasi LLM,
-  dan transfer lintas bahasa), NLP ucapan dan multimodal, bias pada model bahasa Indonesia,
-  serta pemelajaran mesin untuk data kesehatan dan lingkungan. Dasar Python dan Hugging Face Transformers akan
-  sangat membantu.</p>
-</div>
+Saya tertarik berkolaborasi dalam pengembangan korpus, anotasi sintaksis, dan evaluasi model bahasa untuk bahasa daerah Indonesia. Jika Anda mengerjakan topik serupa, mari <a href="mailto:{{ site.author.email }}">bertukar gagasan lewat email</a>.
