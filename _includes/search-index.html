@@ -1,0 +1,39 @@
+{% assign lang = page.lang %}
+{% assign prefix = '/' | append: lang | append: '/' %}
+[
+  {% for p in site.pages %}{% assign start = p.url | slice: 0, 4 %}
+    {% if start == prefix and p.title %}
+    ["page",{{ p.title | jsonify }},{{ p.description | default: p.subtitle | default: "" | jsonify }},{{ p.url | jsonify }}],
+    {% endif %}
+  {% endfor %}
+  {% for p in site.publications %}
+    {% capture info %}{{ p.authors | join: ", " }} · {{ p.year }} · {{ p.venue }} {{ p.link }}{% endcapture %}
+    ["paper",{{ p.title | jsonify }},{{ info | jsonify }},"{{ prefix }}publications/#pub-{{ p.slug }}"],
+  {% endfor %}
+  {% for s in site.students %}
+    ["student",{{ s.name | jsonify }},{{ s.title[lang] | default: s.title.id | jsonify }},"{{ prefix }}students/#student-{{ s.slug }}"],
+  {% endfor %}
+  {% for a in site.data.research.areas %}
+    {% for topic in a.open_topics %}
+      ["topic",{{ topic.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#topic-{{ forloop.index }}"],
+    {% endfor %}
+    {% for project in a.projects %}
+      ["research",{{ project.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#project-{{ forloop.index }}"],
+    {% endfor %}
+  {% endfor %}
+  {% for d in site.demos %}
+    ["demo",{{ d.title | jsonify }},{{ d.description[lang] | jsonify }},"{{ prefix }}demos/#demo-{{ d.slug }}"],
+  {% endfor %}
+  {% for post in site.posts %}
+    ["blog",{{ post.title | jsonify }},{{ post.description | default: "" | jsonify }},{{ post.url | jsonify }}],
+  {% endfor %}
+  {% for item in site.community_service %}
+    ["service",{{ item.title | jsonify }},{{ item.venue | jsonify }},"{{ prefix }}research/#service-{{ item.slug }}"],
+  {% endfor %}
+  {% for item in site.news %}
+    ["news",{{ item.title[lang] | jsonify }},{{ item.date_str | jsonify }},"{{ prefix }}#news-{{ item.slug }}"],
+  {% endfor %}
+  ["research","NLP Batak Toba","Universal Dependencies · nlptoba.org","https://nlptoba.org/"],
+  ["demo","KupasAI","AI · Data Science · Visualisasi interaktif","https://feliksmakarios.github.io/kupasai/"],
+  ["page",{{ site.author.name | jsonify }},"{{ site.author.institution }} · NLP · CV · ORCID","{{ prefix }}"]
+]

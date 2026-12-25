@@ -35,14 +35,13 @@ Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin ar
   {% endfor %}
 </div>
 
+<section class="research-extra">
 <h2>Lintas bidang</h2>
 
 <p>Untuk daftar lengkap publikasi, lihat <a href="/id/publications/">Publikasi</a>. Untuk mahasiswa yang pernah dan sedang saya bimbing, lihat <a href="/id/students/">Mahasiswa</a>.</p>
+</section>
 
-<div class="callout">
-  <p><strong>Mencari dosen pembimbing TA?</strong> Tiap halaman detail bidang riset mencantumkan topik yang terbuka. Kirim email dengan CV, transkrip, dan paragraf singkat tentang alasan suatu topik menarik buat kamu.</p>
-</div>
-
+<section class="research-extra">
 <h2 id="community-engagement">Pengabdian Masyarakat</h2>
 
 <p>
@@ -55,5 +54,6 @@ berfokus pada literasi digital dasar dan teknologi pendidikan.
 {% assign years = items | map: "year" | uniq %}
 
 <div class="pub-timeline">
-{% for year in years %}{% assign year_items = items | where: "year", year %}<details class="year-group"><summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count">{{ year_items.size }} entri</span></summary><ul class="pub-list">{% for item in year_items %}<li class="pub-item"><div class="pub-title">{{ item.title }}</div><div class="pub-authors">{{ item.authors | join: ", " }}</div><div class="pub-meta"><span class="venue-badge venue-{{ item.venue_type }}">{% case item.venue_type %}{% when "journal" %}Jurnal{% when "conference" %}Konferensi{% else %}{{ item.venue_type | capitalize }}{% endcase %}</span><span class="pub-venue">{{ item.venue }}</span></div>{% if item.description_id %}<p class="pub-description">{{ item.description_id }}</p>{% endif %}{% if item.target_id %}<p class="pub-target"><em>Sasaran:</em> {{ item.target_id }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
+{% for year in years %}{% assign year_items = items | where: "year", year %}<details class="year-group"><summary class="year-summary"><span class="year-label">{{ year }}</span><span class="year-count">{{ year_items.size }} entri</span></summary><ul class="pub-list">{% for item in year_items %}<li class="pub-item" id="service-{{ item.slug }}"><div class="pub-title">{{ item.title }}</div><div class="pub-authors">{{ item.authors | join: ", " }}</div><div class="pub-meta"><span class="venue-badge venue-{{ item.venue_type }}">{% case item.venue_type %}{% when "journal" %}Jurnal{% when "conference" %}Konferensi{% else %}{{ item.venue_type | capitalize }}{% endcase %}</span><span class="pub-venue">{{ item.venue }}</span></div>{% if item.description_id %}<p class="pub-description">{{ item.description_id }}</p>{% endif %}{% if item.target_id %}<p class="pub-target"><em>Sasaran:</em> {{ item.target_id }}</p>{% endif %}</li>{% endfor %}</ul></details>{% endfor %}
 </div>
+</section>

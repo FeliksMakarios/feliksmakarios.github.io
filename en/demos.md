@@ -29,7 +29,7 @@ demos used at open-house events with high-school students.
 {% for cat in categories %}
 <section id="{{ cat }}" class="demo-section">
 {% for demo in demos %}{% if demo.category == cat %}
-<div class="card-demo">
+<div class="card-demo" id="demo-{{ demo.slug }}">
   <div class="thumb" aria-hidden="true">{% if demo.thumbnail %}<img src="{{ demo.thumbnail }}" alt="" width="720" height="540" loading="lazy" decoding="async">{% else %}{{ demo.icon }}{% endif %}</div>
   <div>
     <p class="demo-category"><span class="tag tag-area">{% case demo.category %}{% when "my-project" %}My Project{% when "student-project" %}Student Project{% else %}Outreach{% endcase %}</span></p>
