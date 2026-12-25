@@ -1,0 +1,16 @@
+{%- assign names = '' | split: ',' -%}
+{%- for group in site.data.teaching.groups -%}
+  {%- for course in group.courses -%}
+    {%- assign active = course.offerings | where: 'current', true | first -%}
+    {%- if active -%}
+      {%- assign name = course.name -%}
+      {%- if page.lang == 'id' -%}{%- assign name = course.name_id | default: course.name -%}{%- endif -%}
+      {%- assign names = names | push: name -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if names.size > 0 -%}
+  {%- if page.lang == 'id' -%}Semester ini saya mengampu {{ names | array_to_sentence_string: 'dan' }}.
+  {%- else -%}This semester I teach {{ names | array_to_sentence_string }}.
+  {%- endif -%}{{ ' ' }}
+{%- endif -%}

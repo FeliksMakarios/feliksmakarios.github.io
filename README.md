@@ -136,6 +136,19 @@ LANG=C.UTF-8 bundle exec jekyll serve
 
 Open <http://localhost:4000>. Without a UTF-8 locale, Sass may fail with `Invalid US-ASCII character`.
 
+### Browser regression tests
+
+Run from the repository root with Python 3 and Playwright installed. The script
+serves the built site on a temporary loopback port and checks both languages,
+keyboard navigation, publication filters, clipboard fallback and demo metadata.
+
+```sh
+bundle exec jekyll build
+python -m playwright install chromium
+python _tests/site.py
+```
+
+
 ## CMS login
 
 `admin/config.yml` signs in through the OAuth provider at `base_url` (a Vercel deployment) and asks for the `public_repo` scope, which is enough for a public repository. `admin/worker.js` is an alternative provider for Cloudflare Workers; see `admin/SETUP-OAUTH.md`. That file is excluded from the published site.

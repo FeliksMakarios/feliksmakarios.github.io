@@ -9,5 +9,5 @@
     {%- assign n_terms = c.offerings.size -%}{%- assign first_term = c.offerings | last -%}
     {% if n_terms > 0 %}<p class="course-history">{% if lang == 'id' %}Diampu {{ n_terms }} semester · sejak {{ first_term.term }}{% else %}Taught {{ n_terms }} semester{% if n_terms != 1 %}s{% endif %} · since {{ first_term.term }}{% endif %}</p>{% endif %}
     <p class="area-definition">{{ c.desc[lang] }}</p>
-    <a href="/{{ lang }}/teaching/{{ c.slug }}/" class="btn-detail">{% if lang == 'id' %}Materi kuliah →{% else %}Course materials →{% endif %}</a>
+    <a href="/{{ lang }}/teaching/{{ c.slug }}/" class="btn-detail">{% if lang == 'id' %}Detail mata kuliah →{% else %}Course details →{% endif %}</a>
 </article>

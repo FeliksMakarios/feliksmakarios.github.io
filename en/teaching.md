@@ -3,7 +3,7 @@ layout: default
 permalink: /en/teaching/
 lang: en
 slug: teaching
-description: "Courses taught by Feliks Samosir in the Informatics program at Universitas Pelita Harapan, from computing fundamentals to machine learning and NLP, with syllabi and materials."
+description: "Informatics courses taught by Feliks Samosir at Universitas Pelita Harapan, with semester history and available public resources."
 title: Teaching
 subtitle: "Courses at UPH Informatics"
 ---
@@ -12,7 +12,7 @@ subtitle: "Courses at UPH Informatics"
 
 <h2 id="courses">Courses</h2>
 
-<p>Each course has its own page, organised by semester: syllabus (RPS), lecture slides, quizzes and exams, student assignments and projects, and photos.</p>
+<p>Select a course to see past and current semesters. Public syllabi and course materials are linked when available.</p>
 
 {% for group in site.data.teaching.groups %}
 <h3>{{ group.label.en }}</h3>
