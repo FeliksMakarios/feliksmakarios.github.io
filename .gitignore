@@ -20,3 +20,6 @@ Thumbs.db
 
 # Node (if using any build tooling later)
 node_modules/
+
+# Local Python checks
+__pycache__/

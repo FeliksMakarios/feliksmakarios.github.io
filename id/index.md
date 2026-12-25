@@ -41,8 +41,7 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
   <dd>Saya membimbing riset S1 dengan fokus utama NLP, ditambah sebagian kecil proyek pemelajaran mesin terapan. Topik skripsi terkini mulai dari analisis sentimen berbasis aspek pada e-commerce (niaga elektronik) Indonesia, pencarian semantik untuk korpus teologi, audit bias set data, pengenalan ucapan otomatis untuk Bahasa Jawa, sampai metode ansambel berbasis pohon keputusan untuk data lingkungan. Daftar lengkapnya ada di halaman <a href="/id/students/">Mahasiswa</a>.</dd>
 
   <dt>Pendidikan</dt>
-  <dd><strong>M.Kom.</strong>, <a href="https://www.maranatha.edu/">Universitas Kristen Maranatha</a>, Bandung, 2022. Tesis tentang BESKlus, model peringkasan ekstraktif berbasis BERT dengan klasterisasi K-Means untuk artikel ilmiah, dengan bimbingan <a href="https://smartech.maranatha.edu/dosen/hapnes-toba/" target="_blank" rel="noopener">Hapnes Toba</a> dan <a href="https://smartech.maranatha.edu/dosen/mewati-ayub/" target="_blank" rel="noopener">Mewati Ayub</a>.<br>
-  <strong>S.Pd. Teknik Informatika</strong>, <a href="https://um.ac.id/">Universitas Negeri Malang</a>, 2018, dengan bimbingan <a href="https://pakar.um.ac.id/Data/Peneliti/u=7acd40b9-08f6-42ad-b72c-89b05c5dd868" target="_blank" rel="noopener">Heru Wahyu Herwanto</a> dan <a href="https://pakar.um.ac.id/Data/Peneliti/u=7aa0937c-a5bd-4d63-9320-02680342670a" target="_blank" rel="noopener">Muhammad Jauharul Fuady</a>.</dd>
+  <dd>{% include education-id.html %}</dd>
 
   <dt>Jabatan</dt>
   <dd>Ketua Program Studi S1 Informatika UPH, April 2024 sampai Juli 2026.</dd>

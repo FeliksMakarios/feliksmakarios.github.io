@@ -37,6 +37,10 @@ def check_pages(page, lang):
     page.locator('.news-body summary').first.click()
     assert page.is_visible('.news-body details[open] p')
 
+    page.click('.hero-links a[href$="/cv/"]')
+    counts = list(map(int, page.locator('.cv-counts dd').all_text_contents()))
+    assert sum(counts[:2]) == page.locator('.academic-cv ol li').count() > 0
+    assert page.locator('.academic-cv a[href$=".pdf"]').count() == 1
     page.goto(f'/{lang}/teaching/')
     page.locator('.pub-filter button').nth(1).click()
     assert page.locator('.primary .area-grid:visible').count() == 1

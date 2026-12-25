@@ -25,6 +25,12 @@ jobs:
           ruby-version: "3.3"
           bundler-cache: true
 
+      - name: Validate academic content
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python _tools/academic.py validate
+          python _tests/academic_test.py
+
       - name: Build with Jekyll
         run: bundle exec jekyll build --trace
 
