@@ -12,28 +12,7 @@ subtitle: "NLP dan ML untuk konteks Indonesia yang kurang terwakili"
 Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili: secara linguistik, demografis, spesifik domain, dan modalitas. Tujuannya dua: memahami mengapa sistem arus utama gagal di situasi ini, dan membangun pendekatan yang tangguh terhadapnya.
 </p>
 
-<h2>Bidang riset</h2>
-
-<div class="area-grid">
-  {% for area in site.data.research.areas %}
-    {% assign sub_names = "" %}
-    {% for sub in area.sub_areas %}
-      {% if forloop.first %}
-        {% assign sub_names = sub.name.id %}
-      {% else %}
-        {% assign sub_names = sub_names | append: ", " | append: sub.name.id %}
-      {% endif %}
-    {% endfor %}
-    <article class="area-card">
-      <h3>{{ area.name.id }}</h3>
-      <p class="area-definition">{{ area.definition.id }}</p>
-      <p class="area-subareas"><strong>Mencakup:</strong> {{ sub_names }}.</p>
-      {% assign n_pubs = site.publications | where: "area", area.id %}{% assign n_topics = area.open_topics | where: "status", "open" %}{% assign n_students = site.students | where: "area", area.id %}
-      <p class="area-stats"><a href="/id/research/{{ area.id }}/#subareas">{{ n_pubs.size }} {% if n_pubs.size == 1 %}publikasi{% else %}publikasi{% endif %}</a> · <a href="/id/research/{{ area.id }}/#topics">{{ n_topics.size }} topik terbuka</a> · <a href="/id/research/{{ area.id }}/#students">{{ n_students.size }} {% if n_students.size == 1 %}mahasiswa{% else %}mahasiswa{% endif %}</a></p>
-      <a href="/id/research/{{ area.id }}/" class="btn-detail">Detail →</a>
-    </article>
-  {% endfor %}
-</div>
+{% include research-map.html %}
 
 <section class="research-extra">
 <h2>Lintas bidang</h2>

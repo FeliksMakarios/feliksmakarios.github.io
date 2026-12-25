@@ -14,6 +14,10 @@
     ["student",{{ s.name | jsonify }},{{ s.title[lang] | default: s.title.id | jsonify }},"{{ prefix }}students/#student-{{ s.slug }}"],
   {% endfor %}
   {% for a in site.data.research.areas %}
+    {% for sub in a.sub_areas %}
+      {% capture context %}{{ a.name[lang] }} · {{ sub.definition[lang] }}{% endcapture %}
+      ["research",{{ sub.name[lang] | jsonify }},{{ context | jsonify }},"{{ prefix }}research/#map-{{ a.id }}-{{ sub.id }}"],
+    {% endfor %}
     {% for topic in a.open_topics %}
       ["topic",{{ topic.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#topic-{{ forloop.index }}"],
     {% endfor %}
