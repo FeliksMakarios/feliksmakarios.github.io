@@ -605,3 +605,110 @@
     margin-left: 0;
   }
 }
+
+/* Research map: native disclosures keep every branch usable without scripts. */
+.map-hint, .map-meta, .map-count {
+  color: var(--color-muted);
+  font-size: .9em;
+}
+.map-area {
+  --ink: var(--color-accent);
+  --tint: var(--color-accent-soft);
+  margin: .7rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: .65rem;
+}
+.map-area:nth-child(even) {
+  --ink: var(--color-conference);
+  --tint: var(--color-conference-soft);
+}
+.research-map summary {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .15rem .7rem;
+  padding: .65rem .85rem;
+  line-height: 1.4;
+  border-radius: .6rem;
+}
+.research-map summary::-webkit-details-marker {
+  display: none;
+}
+.research-map summary::after {
+  content: "";
+  width: .42rem;
+  height: .42rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.research-map details[open] > summary::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+.research-map summary:hover, .map-area[open] > summary {
+  background: var(--tint);
+}
+.map-name {
+  color: var(--ink);
+  font-weight: 650;
+}
+.map-body {
+  padding: 0 1rem .8rem;
+}
+.map-body p {
+  margin: .75rem 0;
+}
+.map-branches {
+  margin-left: .4rem;
+  border-left: 1px solid var(--color-border);
+  padding-left: 1rem;
+  font-size: .95em;
+}
+.map-branches summary {
+  position: relative;
+  padding: .5rem .65rem;
+}
+.map-branches summary::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  width: 1rem;
+  height: 1px;
+  background: var(--color-border);
+}
+.map-count {
+  border-radius: .35rem;
+  padding: .1rem .45rem;
+  color: var(--ink);
+  background: var(--tint);
+}
+.map-leaf {
+  padding: 0 .65rem .65rem;
+  overflow-wrap: anywhere;
+}
+.map-leaf a {
+  display: block;
+  margin-top: .5rem;
+}
+.map-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: .7rem;
+  margin-top: .7rem;
+  font-size: .9em;
+}
+@media (max-width: 680px) {
+  .research-map summary {
+    grid-template-columns: 1fr auto;
+    justify-items: start;
+  }
+  .research-map summary::after {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .map-body {
+    padding-inline: .7rem;
+  }
+}

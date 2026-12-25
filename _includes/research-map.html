@@ -1,0 +1,45 @@
+{% assign lang = page.lang %}
+<h2 id="research-map">{% if lang == "id" %}Peta riset{% else %}Interactive research map{% endif %}</h2>
+<p class="map-hint">{% if lang == "id" %}Buka bidang untuk melihat cabangnya. Pilih subbidang untuk membaca fokus riset dan daftar publikasi.{% else %}Expand an area to explore its branches. Select a sub-area to see its focus and publications.{% endif %}</p>
+<div class="research-map">
+{% for area in site.data.research.areas %}
+  {% assign papers = site.publications | where: "area", area.id | sort: "year" | reverse %}
+  {% assign students = site.students | where: "area", area.id %}
+  {% assign available = area.open_topics | where: "status", "open" %}
+  {% capture path %}/{{ lang }}/research/{{ area.id }}/{% endcapture %}
+  <details class="map-area" id="map-{{ area.id }}"{% if forloop.first %} open{% endif %}>
+    <summary>
+      <span class="map-name">{{ area.name[lang] | escape }}</span>
+      <span class="map-meta">{{ area.sub_areas.size }} {% if lang == "id" %}subbidang · {{ papers.size }} publikasi{% else %}sub-areas · {{ papers.size }} publication{% if papers.size != 1 %}s{% endif %}{% endif %}</span>
+    </summary>
+    <div class="map-body">
+      <p>{{ area.definition[lang] | escape }}</p>
+      <div class="map-branches">
+      {% for sub in area.sub_areas %}
+        {% assign matches = papers | where: "sub_area", sub.id %}
+        <details id="map-{{ area.id }}-{{ sub.id }}">
+          <summary>
+            <span>{{ sub.name[lang] | escape }}</span>
+            <span class="map-count">{{ matches.size }} {% if lang == "id" %}publikasi{% else %}publication{% if matches.size != 1 %}s{% endif %}{% endif %}</span>
+          </summary>
+          <div class="map-leaf">
+            <p>{{ sub.definition[lang] | escape }}</p>
+            {% for paper in matches %}
+              <a href="/{{ lang }}/publications/#pub-{{ paper.slug }}">{{ paper.year }} · {{ paper.title | escape }}</a>
+            {% else %}
+              <p>{% if lang == "id" %}Belum ada publikasi di subbidang ini.{% else %}No publications listed for this sub-area yet.{% endif %}</p>
+            {% endfor %}
+          </div>
+        </details>
+      {% endfor %}
+      </div>
+      <div class="map-links">
+        <a href="{{ path }}">{% if lang == "id" %}Detail bidang{% else %}Area overview{% endif %} →</a>
+        {% if area.projects.size > 0 %}<a href="{{ path }}#project-1">{{ area.projects.size }} {% if lang == "id" %}proyek{% else %}project{% if area.projects.size != 1 %}s{% endif %}{% endif %}</a>{% endif %}
+        {% if area.open_topics.size > 0 %}<a class="map-topics" href="{{ path }}#topics">{{ available.size }} {% if lang == "id" %}topik terbuka{% else %}open topic{% if available.size != 1 %}s{% endif %}{% endif %}</a>{% endif %}
+        {% if students.size > 0 %}<a href="{{ path }}#students">{{ students.size }} {% if lang == "id" %}mahasiswa{% else %}student{% if students.size != 1 %}s{% endif %}{% endif %}</a>{% endif %}
+      </div>
+    </div>
+  </details>
+{% endfor %}
+</div>

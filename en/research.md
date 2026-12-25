@@ -12,28 +12,7 @@ subtitle: "NLP and ML for underrepresented Indonesian contexts"
 My research studies what breaks when mainstream NLP and machine learning systems meet underrepresented Indonesian contexts: linguistically, demographically, domain-specifically, and modally. The goal is twofold: to understand why mainstream systems fail in these settings, and to build approaches that are robust to them.
 </p>
 
-<h2>Research areas</h2>
-
-<div class="area-grid">
-  {% for area in site.data.research.areas %}
-    {% assign sub_names = "" %}
-    {% for sub in area.sub_areas %}
-      {% if forloop.first %}
-        {% assign sub_names = sub.name.en %}
-      {% else %}
-        {% assign sub_names = sub_names | append: ", " | append: sub.name.en %}
-      {% endif %}
-    {% endfor %}
-    <article class="area-card">
-      <h3>{{ area.name.en }}</h3>
-      <p class="area-definition">{{ area.definition.en }}</p>
-      <p class="area-subareas"><strong>Covers:</strong> {{ sub_names }}.</p>
-      {% assign n_pubs = site.publications | where: "area", area.id %}{% assign n_topics = area.open_topics | where: "status", "open" %}{% assign n_students = site.students | where: "area", area.id %}
-      <p class="area-stats"><a href="/en/research/{{ area.id }}/#subareas">{{ n_pubs.size }} {% if n_pubs.size == 1 %}publication{% else %}publications{% endif %}</a> · <a href="/en/research/{{ area.id }}/#topics">{{ n_topics.size }} open topics</a> · <a href="/en/research/{{ area.id }}/#students">{{ n_students.size }} {% if n_students.size == 1 %}student{% else %}students{% endif %}</a></p>
-      <a href="/en/research/{{ area.id }}/" class="btn-detail">Detail →</a>
-    </article>
-  {% endfor %}
-</div>
+{% include research-map.html %}
 
 <section class="research-extra">
 <h2>Across all areas</h2>

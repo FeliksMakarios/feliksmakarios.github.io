@@ -146,11 +146,11 @@
     if (slug) headingLinks();
     else {
       const b = box(t("Topik skripsi", "Thesis topics"));
-      all(".area-card").forEach((card) =>
+      all(".map-area:has(.map-topics)").forEach((card) =>
         link(
           b,
-          card.querySelector(".btn-detail").getAttribute("href") + "#topics",
-          card.querySelector("h3").textContent,
+          card.querySelector(".map-topics").getAttribute("href"),
+          card.querySelector(".map-name").textContent,
         ),
       );
     }

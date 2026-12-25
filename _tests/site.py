@@ -50,6 +50,16 @@ def check_pages(page, lang):
     page.goto(f'/{lang}/research/#community-engagement')
     assert page.is_visible('.rail #community-engagement')
     assert page.locator('.rail .research-extra').count() == 2
+    page.goto(f'/{lang}/research/#map-low-resource-languages-corpus-construction')
+    assert page.is_visible('#map-low-resource-languages-corpus-construction[open] .map-leaf')
+    branch = page.locator('.map-branches summary').first
+    branch.focus()
+    page.keyboard.press('Enter')
+    assert page.is_visible('.map-leaf a')
+    papers = page.locator('.map-leaf a').evaluate_all('(links) => links.map(a => a.hash)')
+    page.locator('.map-leaf a').first.click()
+    assert page.is_visible(papers[0])
+    assert sorted(papers) == sorted('#' + item for item in page.locator('.pub-item[id^="pub-"]').evaluate_all('(items) => items.map(i => i.id)'))
     page.goto(f'/{lang}/students/')
     page.click('.rail-toggle')
     assert sum(map(int, page.locator('.field-bar b').all_text_contents())) == page.locator('.student-item').count()
