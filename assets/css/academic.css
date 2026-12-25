@@ -712,3 +712,138 @@
     padding-inline: .7rem;
   }
 }
+
+/* Thesis topic finder */
+.finder-entry a, .finder-actions a {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.finder:has(form:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 2rem;
+  align-items: start;
+}
+#preferences {
+  grid-area: 1 / 2;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: .65rem;
+  font-size: .93em;
+}
+#preferences > label, #preferences legend {
+  font-weight: 600;
+  display: block;
+  padding: 0;
+  margin-bottom: .4rem;
+}
+#preferences fieldset {
+  border: none;
+  margin: 1rem 0;
+  padding: 0;
+  min-width: 0;
+}
+#preferences fieldset label {
+  display: inline-flex;
+  align-items: center;
+  padding: .22rem .48rem;
+  margin: .13rem 0;
+  border-radius: .4rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  cursor: pointer;
+}
+#preferences label:has(:checked) {
+  background: var(--ice);
+  color: var(--blue);
+  border-color: currentColor;
+}
+#preferences input[type=checkbox] {
+  accent-color: var(--blue);
+  margin: 0 .4rem 0 0;
+}
+#keywords, #level, .finder-actions button {
+  font: inherit;
+  color: inherit;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: .45rem .65rem;
+  border-radius: .35rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+.finder-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.finder-actions button {
+  cursor: pointer;
+  width: auto;
+}
+.prose #results h2 {
+  margin: 0;
+}
+.finder-guide, .finder-meta {
+  color: var(--color-muted);
+  font-size: .91em;
+}
+#choices details {
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+#choices summary {
+  padding: .85rem 1.8rem .85rem 0;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  line-height: 1.45;
+}
+#choices summary::-webkit-details-marker {
+  display: none;
+}
+#choices summary::after {
+  content: "+";
+  position: absolute;
+  right: .4rem;
+  top: .85rem;
+  color: var(--color-accent);
+}
+#choices details[open] summary::after {
+  content: "−";
+}
+#choices summary strong {
+  display: block;
+  margin: .2rem 0;
+}
+#choices summary:hover strong, #choices details[open] strong {
+  color: var(--color-accent);
+}
+.finder-match:not(:empty) {
+  display: inline-block;
+  color: var(--green);
+  background: var(--mint);
+  padding: .12rem .45rem;
+  font-size: .85em;
+  border-radius: .35rem;
+}
+.finder-match.unmatched:not(:empty) {
+  color: var(--color-muted);
+  background: var(--color-surface);
+}
+.finder-body {
+  padding: .1rem 1rem 1rem;
+  margin-bottom: .8rem;
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+}
+@media (max-width: 850px) {
+  .finder:has(form:not([hidden])) {
+    display: block;
+  }
+  #preferences {
+    margin-bottom: 1.2rem;
+    padding: .75rem;
+  }
+}

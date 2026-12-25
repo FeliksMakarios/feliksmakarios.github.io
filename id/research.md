@@ -12,6 +12,8 @@ subtitle: "NLP dan ML untuk konteks Indonesia yang kurang terwakili"
 Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili: secara linguistik, demografis, spesifik domain, dan modalitas. Tujuannya dua: memahami mengapa sistem arus utama gagal di situasi ini, dan membangun pendekatan yang tangguh terhadapnya.
 </p>
 
+<p class="finder-entry"><a href="/id/research/topics/">Cari topik skripsi →</a></p>
+
 {% include research-map.html %}
 
 <section class="research-extra">

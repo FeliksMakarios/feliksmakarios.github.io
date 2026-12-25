@@ -72,6 +72,8 @@ areas:
           en: "Transformers, RAG familiarity"
           id: "Transformers, mengenal RAG"
         status: open
+        level: high
+        skills: [transformers, llm]
 
       - title:
           en: "Cross-translation alignment for Indonesian Bible versions (TB, BIS, AYT)"
@@ -86,6 +88,8 @@ areas:
           en: "Sentence embeddings, alignment algorithms"
           id: "Sentence embeddings (representasi vektor), algoritma penyelarasan"
         status: open
+        level: mid
+        skills: [nlp]
 
       - title:
           en: "Aspect-based sentiment on Indonesian marketplaces"
@@ -100,6 +104,8 @@ areas:
           en: "Python, DL basics, scraping comfort"
           id: "Python, dasar DL, nyaman mengumpulkan data dari web"
         status: open
+        level: mid
+        skills: [python, dl]
 
       - title:
           en: "Fake review detection on Indonesian e-commerce platforms"
@@ -114,6 +120,8 @@ areas:
           en: "Classification models, feature engineering"
           id: "Model klasifikasi, feature engineering (rekayasa fitur)"
         status: open
+        level: mid
+        skills: [ml]
 
       - title:
           en: "Abstractive summarization for Indonesian scientific articles"
@@ -128,6 +136,8 @@ areas:
           en: "seq2seq models, Hugging Face"
           id: "Model seq2seq, Hugging Face"
         status: open
+        level: high
+        skills: [dl, hf]
 
       - title:
           en: "Automatic question generation from Indonesian textbook chapters"
@@ -142,6 +152,8 @@ areas:
           en: "seq2seq models, T5/BART familiarity"
           id: "Model seq2seq, mengenal T5/BART"
         status: open
+        level: high
+        skills: [dl, transformers]
 
       - title:
           en: "Hate speech and toxicity detection in Indonesian political comments"
@@ -156,6 +168,8 @@ areas:
           en: "Text classification, comfort with sensitive content"
           id: "Klasifikasi teks, nyaman dengan konten sensitif"
         status: taken
+        level: mid
+        skills: [nlp, ml]
 
       - title:
           en: "Stance detection on Indonesian Twitter/X political discourse"
@@ -170,6 +184,8 @@ areas:
           en: "BERT fine-tuning, Twitter API"
           id: "BERT fine-tuning, Twitter API"
         status: open
+        level: high
+        skills: [transformers, nlp]
 
       - title:
           en: "Lecture transcription and summarization for Indonesian classes"
@@ -184,6 +200,8 @@ areas:
           en: "Python, Hugging Face (Whisper), basic LLM prompting"
           id: "Python, Hugging Face (Whisper), dasar penyusunan prompt LLM"
         status: open
+        level: mid
+        skills: [python, hf, llm]
 
       - title:
           en: "Multimodal misinformation detection on Indonesian social media"
@@ -198,6 +216,8 @@ areas:
           en: "PyTorch, Transformers, CLIP or vision-language models"
           id: "PyTorch, Transformers, CLIP atau model visi-bahasa"
         status: open
+        level: high
+        skills: [torch, transformers]
 
   - id: low-resource-languages
     name:
@@ -292,6 +312,8 @@ areas:
           en: "PyTorch + Hugging Face"
           id: "PyTorch + Hugging Face"
         status: open
+        level: mid
+        skills: [torch, hf]
 
       - title:
           en: "Domain-specific text collection for Batak Toba (liturgical music, folk literature, modern news)"
@@ -306,6 +328,8 @@ areas:
           en: "Python scraping or OCR, basic linguistics, native speaker access helpful"
           id: "Python untuk pengumpulan data web atau OCR, dasar linguistik, akses penutur asli membantu"
         status: open
+        level: mid
+        skills: [python, corpus]
 
       - title:
           en: "Cross-lingual transfer from Indonesian to Batak Toba"
@@ -320,6 +344,8 @@ areas:
           en: "Transformers, basic DL"
           id: "Transformers, DL dasar"
         status: open
+        level: high
+        skills: [transformers, dl]
 
       - title:
           en: "Tokenizer adaptation for Indonesian local languages"
@@ -334,6 +360,8 @@ areas:
           en: "Hugging Face tokenizers, basic NLP"
           id: "Hugging Face tokenizers, NLP dasar"
         status: open
+        level: mid
+        skills: [hf, nlp]
 
       - title:
           en: "Parallel corpus alignment evaluation"
@@ -348,6 +376,8 @@ areas:
           en: "Python, corpus linguistics familiarity"
           id: "Python, mengenal linguistik korpus"
         status: open
+        level: mid
+        skills: [python, corpus]
 
       - title:
           en: "Quality scoring framework for low-resource language web data"
@@ -362,6 +392,8 @@ areas:
           en: "Python, data engineering basics, NLP exposure"
           id: "Python, dasar rekayasa data, pernah mempelajari NLP"
         status: open
+        level: mid
+        skills: [python, data, nlp]
 
       - title:
           en: "LLM-assisted pre-annotation for Batak Toba Universal Dependencies"
@@ -376,6 +408,8 @@ areas:
           en: "Python, LLM APIs or open models, interest in syntax (CoNLL-U)"
           id: "Python, API LLM atau model terbuka, minat pada sintaksis (CoNLL-U)"
         status: open
+        level: high
+        skills: [python, llm, corpus]
 
       - title:
           en: "Evaluating LLMs on Indonesian regional languages"
@@ -390,6 +424,8 @@ areas:
           en: "Python, LLM APIs, access to native speakers"
           id: "Python, API LLM, akses ke penutur asli"
         status: open
+        level: mid
+        skills: [python, llm]
 
   - id: bias-fairness
     name:
@@ -450,6 +486,8 @@ areas:
           en: "Comfort reading ML papers"
           id: "Nyaman membaca makalah ML"
         status: open
+        level: basic
+        skills: [ml, audit]
 
       - title:
           en: "Data documentation standards for low-resource NLP"
@@ -464,6 +502,8 @@ areas:
           en: "Familiarity with dataset cards, datasheets"
           id: "Mengenal kartu set data dan datasheets"
         status: open
+        level: basic
+        skills: [audit]
 
       - title:
           en: "Dialect and regional bias in Indonesian language models"
@@ -478,6 +518,8 @@ areas:
           en: "NLP course, basic statistics"
           id: "MK NLP, statistika dasar"
         status: open
+        level: mid
+        skills: [nlp, stats]
 
       - title:
           en: "Religious bias measurement in Indonesian language models"
@@ -492,6 +534,8 @@ areas:
           en: "NLP basics, sensitivity to religious topics"
           id: "NLP dasar, sensitivitas terhadap topik agama"
         status: open
+        level: basic
+        skills: [nlp]
 
       - title:
           en: "Counterfactual data augmentation for Indonesian gender bias"
@@ -506,6 +550,8 @@ areas:
           en: "Transformers, basic data augmentation"
           id: "Transformers, dasar augmentasi data"
         status: open
+        level: mid
+        skills: [transformers]
 
       - title:
           en: "Debiasing strategies for Indonesian sentiment classifiers"
@@ -520,6 +566,8 @@ areas:
           en: "Transformers, fairness literature familiarity"
           id: "Transformers, mengenal literatur keadilan"
         status: open
+        level: high
+        skills: [transformers]
 
       - title:
           en: "Bias in LLM-as-a-judge for Indonesian text"
@@ -534,6 +582,8 @@ areas:
           en: "Python, LLM APIs, basic statistics"
           id: "Python, API LLM, statistika dasar"
         status: open
+        level: mid
+        skills: [python, llm, stats]
 
   - id: applied-ml
     name:
@@ -592,6 +642,8 @@ areas:
           en: "PyTorch, torchvision"
           id: "PyTorch, torchvision"
         status: open
+        level: mid
+        skills: [torch]
 
       - title:
           en: "Skin lesion classification on Indonesian patient data"
@@ -606,6 +658,8 @@ areas:
           en: "PyTorch, transfer learning, medical imaging dataset access"
           id: "PyTorch, pemelajaran transfer, akses set data pencitraan medis"
         status: open
+        level: high
+        skills: [torch, dl]
 
       - title:
           en: "Explainable AI for Indonesian socioeconomic data"
@@ -620,6 +674,8 @@ areas:
           en: "Tabular ML, SHAP/LIME"
           id: "Pemelajaran mesin tabular, SHAP/LIME"
         status: open
+        level: mid
+        skills: [ml, data]
 
       - title:
           en: "Time series forecasting for Indonesian commodity prices"
@@ -634,6 +690,8 @@ areas:
           en: "pandas, statsmodels, basic DL"
           id: "pandas, statsmodels, DL dasar"
         status: open
+        level: mid
+        skills: [data, dl]
 
       - title:
           en: "EDA on Indonesian internal migration patterns from BPS data"
@@ -648,6 +706,8 @@ areas:
           en: "pandas, geopandas or folium, visualization fundamentals"
           id: "pandas, geopandas atau folium, dasar visualisasi"
         status: open
+        level: basic
+        skills: [data]
 
       - title:
           en: "Behavioral pattern mining from Indonesian e-wallet transaction data"
@@ -662,6 +722,8 @@ areas:
           en: "pandas, clustering, public dataset access"
           id: "pandas, klasterisasi, akses set data publik"
         status: open
+        level: mid
+        skills: [data, ml]
 
       - title:
           en: "Stacking ensembles for Indonesian medical diagnosis prediction"
@@ -676,6 +738,8 @@ areas:
           en: "scikit-learn, pandas, basic ML"
           id: "scikit-learn, pandas, ML dasar"
         status: open
+        level: mid
+        skills: [data, ml]
 
       - title:
           en: "Tree-based ensembles for Indonesian credit risk scoring"
@@ -690,6 +754,8 @@ areas:
           en: "LightGBM/XGBoost, basic finance familiarity"
           id: "LightGBM/XGBoost, mengenal dasar keuangan"
         status: open
+        level: mid
+        skills: [ml]
 
       - title:
           en: "Fine-tuned IndoBERT versus LLMs for symptom-based disease classification"
@@ -704,3 +770,5 @@ areas:
           en: "Transformers, LLM APIs, care with medical data"
           id: "Transformers, API LLM, kehati-hatian dengan data medis"
         status: open
+        level: high
+        skills: [transformers, llm]

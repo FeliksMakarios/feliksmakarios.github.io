@@ -12,6 +12,8 @@ subtitle: "NLP and ML for underrepresented Indonesian contexts"
 My research studies what breaks when mainstream NLP and machine learning systems meet underrepresented Indonesian contexts: linguistically, demographically, domain-specifically, and modally. The goal is twofold: to understand why mainstream systems fail in these settings, and to build approaches that are robust to them.
 </p>
 
+<p class="finder-entry"><a href="/en/research/topics/">Find a thesis topic →</a></p>
+
 {% include research-map.html %}
 
 <section class="research-extra">

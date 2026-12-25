@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign lang = page.lang %}
+{% assign levels = site.data.finder.levels %}
+{% assign skills = site.data.finder.skills %}
+<div class="finder">
+  <form hidden id="preferences">
+    <label for="keywords">{% if lang == 'id' %}Kata kunci{% else %}Keywords{% endif %}</label>
+    <input type="search" id="keywords" name="keywords" placeholder="Batak Toba, BERT, …">
+    <fieldset>
+      <legend>{% if lang == 'id' %}Bidang minat{% else %}Research interests{% endif %}</legend>
+      {% for area in site.data.research.areas %}
+        <label><input type="checkbox" name="area" value="{{ area.id }}"> {% include area-label.html area=area.id lang=lang %}</label>
+      {% endfor %}
+    </fieldset>
+    <label for="level">{% if lang == 'id' %}Perkiraan kesulitan{% else %}Estimated difficulty{% endif %}</label>
+    <select id="level" name="level">
+      <option value="">{% if lang == 'id' %}Semua tingkat{% else %}All levels{% endif %}</option>
+      {% for level in levels %}<option value="{{ level[0] }}">{{ level[1][lang] }}</option>{% endfor %}
+    </select>
+    <fieldset>
+      <legend>{% if lang == 'id' %}Keterampilan saya{% else %}My skills{% endif %}</legend>
+      {% for skill in skills %}
+        <label><input type="checkbox" name="skill" value="{{ skill[0] }}"> {{ skill[1][lang] }}</label>
+      {% endfor %}
+    </fieldset>
+    <div class="finder-actions">
+      <a href="#results">{% if lang == 'id' %}Lihat hasil{% else %}View results{% endif %} ↓</a>
+      <button type="reset">{% if lang == 'id' %}Atur ulang{% else %}Reset{% endif %}</button>
+    </div>
+  </form>
+  <div id="results" tabindex="-1">
+    <h2 aria-live="polite" aria-atomic="true">{% if lang == 'id' %}Topik terbuka{% else %}Open topics{% endif %}</h2>
+    <p class="finder-guide" hidden>{% if lang == 'id' %}Pilih keterampilan untuk mengurutkan topik berdasarkan proporsi label yang cocok. Buka topik untuk memeriksa semua prasyarat.{% else %}Select skills to rank topics by the share of matching tags. Expand a topic to check all prerequisites.{% endif %}</p>
+    <div id="choices">
+    {% for area in site.data.research.areas %}
+      {% for topic in area.open_topics %}
+        {% if topic.status == 'open' %}
+        <details data-area="{{ area.id }}" data-level="{{ topic.level }}" data-skills="{{ topic.skills | join: ' ' }}">
+          <summary>
+            <span class="finder-meta">{% include area-label.html area=area.id lang=lang %} · {{ levels[topic.level][lang] }}</span>
+            <strong>{{ topic.title[lang] | escape }}</strong>
+            <span class="finder-match"></span>
+          </summary>
+          <div class="finder-body">
+            <p><strong>{% if lang == 'id' %}Prasyarat{% else %}Prerequisites{% endif %}</strong> · {{ topic.prereq[lang] | escape }}</p>
+            <p>{{ topic.description[lang] | escape }}</p>
+            {% if topic.outcome %}<p><strong>{% if lang == 'id' %}Luaran{% else %}Expected outcome{% endif %}</strong> · {{ topic.outcome[lang] | escape }}</p>{% endif %}
+            <div class="map-links">
+              <a href="/{{ lang }}/research/{{ area.id }}/#topic-{{ forloop.index }}">{% if lang == 'id' %}Buka topik{% else %}View topic{% endif %} →</a>
+              <a href="/{{ lang }}/publications/?area={{ area.id }}">{% if lang == 'id' %}Publikasi di bidang ini{% else %}Papers in this area{% endif %} →</a>
+            </div>
+          </div>
+        </details>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+    </div>
+    <p id="no-topics" hidden>{% if lang == 'id' %}Coba hapus kata kunci atau pilih bidang dan tingkat kesulitan lain.{% else %}Try clearing the keywords or changing the area or difficulty.{% endif %}</p>
+  </div>
+</div>
+<script defer src="/assets/js/finder.js"></script>
