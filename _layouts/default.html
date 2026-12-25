@@ -15,5 +15,8 @@
     </article>
   </main>
   {% include footer.html %}
+  {% if page.lang == 'id' or page.lang == 'en' %}
+    <script defer src="/assets/js/academic.js"></script>
+  {% endif %}
 </body>
 </html>

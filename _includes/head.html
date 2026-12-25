@@ -6,4 +6,8 @@
     {%- if page.title -%}{{ page.title }} — {{ site.author.short_name }}{%- else -%}{{ home_title }}{%- endif -%}
   </title>
   <link rel="stylesheet" href="/assets/css/main.css">
+  {% if page.layout != 'blog-post' and page.collection != 'posts' %}
+    <link rel="stylesheet" href="/assets/css/academic.css">
+    <link rel="preload" as="script" href="/assets/js/academic.js">
+  {% endif %}
 </head>
