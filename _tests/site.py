@@ -32,8 +32,21 @@ def check_pages(page, lang):
     page.set_viewport_size({'width': 360, 'height': 800})
     page.wait_for_selector('#site-nav', state='hidden')
 
-    page.goto(f'/{lang}/teaching/natural-language-processing/')
-    assert page.is_visible('a[href="/demos/visualisasi-interaktif-nlp/"]')
+    page.locator('.topic').nth(1).click()
+    assert page.is_visible('.about-facts a[href*="kupasai"]')
+    page.locator('.news-body summary').first.click()
+    assert page.is_visible('.news-body details[open] p')
+
+    page.goto(f'/{lang}/teaching/')
+    page.locator('.pub-filter button').nth(1).click()
+    assert page.locator('.primary .area-grid:visible').count() == 1
+    page.click('.rail-toggle')
+    page.click('.rail a[href*="natural-language-processing/"]')
+    assert page.url.endswith(f'/{lang}/teaching/natural-language-processing/')
+    assert page.is_visible('.primary a[href="/demos/visualisasi-interaktif-nlp/"]')
+    assert not page.is_visible('.rail')
+    page.click('.rail-toggle')
+    assert page.is_visible('.rail a[href="/demos/visualisasi-interaktif-nlp/"]')
     page.goto(f'/{lang}/publications/?area=unknown')
     assert page.locator('[data-filter=all]').get_attribute('aria-pressed') == 'true'
     assert page.locator('.pub-item').count() > 0
@@ -44,6 +57,10 @@ def check_pages(page, lang):
         assert page.locator('.pub-item:visible').count() == count > 0
         assert f'({count})' in button.inner_text()
     page.click('[data-filter=low-resource-languages]')
+    page.click('.rail-toggle')
+    assert page.locator('.sidebox:first-child a').count() == page.locator('.year-group:visible').count()
+    page.locator('.sidebox:first-child a').first.click()
+    assert page.locator('.year-group:focus').count() == 1
     page.reload()
     page.click(f'.lang-switch a[hreflang={other}]')
     assert page.url.endswith(f'/{other}/publications/?area=low-resource-languages')
