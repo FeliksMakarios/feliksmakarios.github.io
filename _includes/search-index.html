@@ -7,7 +7,7 @@
     {% endif %}
   {% endfor %}
   {% for p in site.publications %}
-    {% capture info %}{{ p.authors | join: ", " }} · {{ p.year }} · {{ p.venue }} {{ p.link }}{% endcapture %}
+    {% capture info %}{{ p.authors | join: ", " }} · {{ p.year }} · {{ p.venue }} {% if p.doi %}{{ p.doi }} {% endif %}{{ p.link }}{% endcapture %}
     ["paper",{{ p.title | jsonify }},{{ info | jsonify }},"{{ prefix }}publications/#pub-{{ p.slug }}",{"year":{{ p.year }},"venue":{{ p.venue_type | jsonify }}}],
   {% endfor %}
   {% for s in site.students %}
@@ -48,5 +48,5 @@
   {% endfor %}
   ["research","NLP Batak Toba","Universal Dependencies · nlptoba.org","https://nlptoba.org/"],
   ["demo","KupasAI","AI · Data Science · Visualisasi interaktif","https://feliksmakarios.github.io/kupasai/"],
-  ["page",{{ site.author.name | jsonify }},"{{ site.author.institution }} · NLP · CV · ORCID","{{ prefix }}",{"email":{{ site.author.email | jsonify }},"pdf":{{ site.author.cv | jsonify }}}]
+  ["page",{{ site.author.name | jsonify }},"{{ site.author.institution }} · NLP · CV · ORCID","{{ prefix }}",{"email":{{ site.author.email | jsonify }}}]
 ]

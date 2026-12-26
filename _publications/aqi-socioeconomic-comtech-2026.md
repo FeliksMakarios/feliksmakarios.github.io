@@ -5,7 +5,7 @@ authors:
 - Riechie
 - F.V. Ferdinand
 - F.V.P. Samosir
-venue: 'ComTech: Computer, Mathematics and Engineering Applications, Vol. 17 No. 2'
+venue: 'ComTech: Computer, Mathematics and Engineering Applications, Vol. 17 No. 2, pp. 99-116'
 venue_type: journal
 year: 2026
 link: https://doi.org/10.21512/comtech.v17i2.14076

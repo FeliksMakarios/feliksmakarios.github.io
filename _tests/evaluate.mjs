@@ -35,7 +35,8 @@ function classify({ summary, rows, intent }) {
   if (/^(ada \d+ bidang|explore \d+ research)/i.test(summary)) return "areas";
   if (/^(tercatat|the site lists)/i.test(summary)) return "students";
   return (
-    { Email: "contact", PDF: "cv" }[rows.find((r) => ["Email", "PDF"].includes(r.kind))?.kind] ||
+    (rows.some((r) => r.url.endsWith("/cv/")) && "cv") ||
+    (rows.some((r) => r.kind === "Email") && "contact") ||
     "sources"
   );
 }

@@ -213,12 +213,11 @@ export function answer(q, index, id, normalize) {
       { kind: "Email", title: home.meta.email, info: home.title, url: "mailto:" + home.meta.email },
       home,
     );
-  if (!topic && /\b(cv|curriculum vitae|resume)\b/.test(q) && home?.meta.pdf)
+  if (!topic && /\b(cv|curriculum vitae|resume)\b/.test(q) && page("cv/"))
     return result(
       "cv",
-      t("CV tersedia dalam versi daring dan PDF.", "The CV is available online and as a PDF."),
+      t("Lihat CV daring untuk riwayat akademik dan publikasi.", "See the online CV for academic experience and publications."),
       page("cv/"),
-      { kind: "PDF", title: t("Unduh CV", "Download CV"), info: home.title, url: home.meta.pdf },
     );
 
   if (

@@ -2,7 +2,8 @@
 name: Sidney Cempaka Polii
 status: alumni
 cohort: "2021"
-year_graduated: 2024
+year_graduated: 2025
+month_graduated: 5
 title:
   en: "Multi-faceted Analysis of Missile Attacks in Ukraine with Machine Learning:
     Trends, Impacts, and Future Risks"

@@ -12,9 +12,7 @@
 #     term        e.g. "Ganjil 2026/2027"
 #     code        course code in that semester (optional; codes change with
 #                 the curriculum, e.g. INF20151 -> INF24141)
-#     current     true for the semester running now (shown under "This semester"
-#                 on the course page and as a badge on the Teaching page;
-#                 several courses can be current at once)
+#     current     true for the active semester on the homepage and teaching pages
 #     rps, slides, exams, assignments
 #                 lists of { title, file, note }. "file" is a path such as
 #                 /assets/teaching/ci-rps.pdf (CMS uploads land in
@@ -81,7 +79,7 @@ groups:
       code: INF20041
 - id: data-science-ml
   label:
-    en: Data science & machine learning
+    en: Data Science & Machine Learning
     id: Data science & pemelajaran mesin
   courses:
   - slug: intro-data-science
@@ -110,7 +108,6 @@ groups:
       id: Metode inti supervised dan unsupervised learning, evaluasi model, serta alur kerja pemelajaran mesin yang praktis dengan Python.
     offerings:
     - term: Ganjil 2026/2027
-      current: true
     - term: Ganjil 2025/2026
       code: INF24042
   - slug: advanced-machine-learning
@@ -120,6 +117,8 @@ groups:
       en: Deep learning foundations, representation learning, and selected contemporary architectures.
       id: Fondasi pemelajaran mendalam, representation learning, dan arsitektur kontemporer terpilih.
     offerings:
+    - term: Genap 2026/2027
+      current: true
     - term: Genap 2025/2026
       code: INF24141
     - term: Ganjil 2025/2026
@@ -149,7 +148,6 @@ groups:
       id: 'Metode yang terinspirasi dari alam untuk masalah yang sulit diselesaikan secara eksak: logika fuzzy dan inferensi fuzzy, jaringan saraf tiruan, algoritma evolusioner, dan swarm intelligence.'
     offerings:
     - term: Ganjil 2026/2027
-      current: true
 - id: specialized
   label:
     en: Specialized
@@ -163,7 +161,6 @@ groups:
       id: Pendekatan klasik dan neural, dengan fokus praktis pada aplikasi bahasa Indonesia menggunakan Hugging Face Transformers.
     offerings:
     - term: Ganjil 2026/2027
-      current: true
     - term: Genap 2025/2026
       code: INF20161
     - term: Genap 2024/2025
@@ -172,6 +169,24 @@ groups:
       code: INF20161
     - term: Genap 2022/2023
       code: INF20161
+  - slug: image-processing
+    name: Image Processing
+    name_id: Pengolahan Citra
+    desc:
+      en: Digital image representation, enhancement, filtering, and segmentation.
+      id: Representasi citra digital, perbaikan kualitas citra, pemfilteran, dan segmentasi.
+    offerings:
+    - term: Genap 2026/2027
+      current: true
+  - slug: ai-app-studio
+    name: Artificial Intelligence Application Development Studio
+    name_id: Studio Pengembangan Aplikasi Kecerdasan Artifisial
+    desc:
+      en: A project course on designing, building, and evaluating AI applications.
+      id: Mata kuliah berbasis proyek untuk merancang, membangun, dan mengevaluasi aplikasi kecerdasan artifisial.
+    offerings:
+    - term: Genap 2026/2027
+      current: true
 supervision:
   en: I supervise undergraduate theses across my four research areas, namely domain-specific NLP, low-resource Indonesian languages, bias and fairness in NLP, and applied machine learning. Current and past students, with their theses and publications, are listed on the <a href="/en/students/">Students</a> page. If you are looking for a thesis advisor, each <a href="/en/research/">research area</a> lists its open topics.
   id: Saya membimbing skripsi mahasiswa S1 di empat bidang riset saya, yaitu NLP spesifik domain, bahasa daerah Indonesia minim sumber daya, bias dan keadilan pada NLP, serta pemelajaran mesin terapan. Daftar mahasiswa yang sedang dan pernah saya bimbing, lengkap dengan skripsi dan publikasinya, ada di halaman <a href="/id/students/">Mahasiswa</a>. Kalau kamu sedang mencari dosen pembimbing, setiap <a href="/id/research/">bidang riset</a> mencantumkan topik yang masih terbuka.

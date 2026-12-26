@@ -1,0 +1,39 @@
+{% assign terms = "" | split: "," %}
+{% assign years = "" | split: "," %}
+{% assign courses = "" | split: "," %}
+{% for group in site.data.teaching.groups %}
+  {% assign courses = courses | concat: group.courses %}
+{% endfor %}
+{% for course in courses %}
+  {% for offering in course.offerings %}
+    {% assign year = offering.term | split: " " | last | split: "/" | first %}
+    {% assign years = years | push: year %}
+    {% assign terms = terms | push: offering.term %}
+    {% if offering.current %}
+      {% assign active_year = year %}
+      {% assign active_term = offering.term %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% assign years = years | uniq | sort | reverse %}
+{% assign terms = terms | uniq | sort | reverse %}
+<section class="sidebox semester-panel">
+  <h2>Semester</h2>
+  {% for year in years %}
+    <details{% if year == active_year %} open{% endif %}>
+      <summary>{{ year }}</summary>
+      {% for term in terms %}
+        {% assign start_year = term | split: " " | last | split: "/" | first %}
+        {% if start_year == year %}
+          <details{% if term == active_term %} open{% endif %}>
+            <summary>{{ term }}</summary>
+            {% for course in courses %}
+              {% assign match = course.offerings | where: "term", term | first %}
+              {% if match %}<a href="/{{ page.lang }}/teaching/{{ course.slug }}/">{% if page.lang == 'id' %}{{ course.name_id | default: course.name | escape }}{% else %}{{ course.name | escape }}{% endif %}</a>{% endif %}
+            {% endfor %}
+          </details>
+        {% endif %}
+      {% endfor %}
+    </details>
+  {% endfor %}
+</section>

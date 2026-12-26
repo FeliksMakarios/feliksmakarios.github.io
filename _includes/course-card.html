@@ -1,13 +1,8 @@
-{%- assign c = include.course -%}
-{%- assign lang = include.lang -%}
-{%- assign c_now = c.offerings | where: "current", true | first -%}
-{%- if lang == 'id' and c.name_id -%}{%- assign c_title = c.name_id -%}{%- else -%}{%- assign c_title = c.name -%}{%- endif -%}
-<article class="area-card course-card">
-    <h3><a href="/{{ lang }}/teaching/{{ c.slug }}/">{{ c_title }}</a></h3>
-    {% if lang == 'id' and c.name_id %}<p class="course-alt-name">{{ c.name }}</p>{% elsif lang == 'en' and c.name_id %}<p class="course-alt-name">{{ c.name_id }}</p>{% endif %}
-    {% if c_now %}<p class="course-badge"><span class="tag tag-open">{% if lang == 'id' %}Semester ini{% else %}This semester{% endif %} · {{ c_now.term }}</span></p>{% endif %}
-    {%- assign n_terms = c.offerings.size -%}{%- assign first_term = c.offerings | last -%}
-    {% if n_terms > 0 %}<p class="course-history">{% if lang == 'id' %}Diampu {{ n_terms }} semester · sejak {{ first_term.term }}{% else %}Taught {{ n_terms }} semester{% if n_terms != 1 %}s{% endif %} · since {{ first_term.term }}{% endif %}</p>{% endif %}
-    <p class="area-definition">{{ c.desc[lang] }}</p>
-    <a href="/{{ lang }}/teaching/{{ c.slug }}/" class="btn-detail">{% if lang == 'id' %}Detail mata kuliah →{% else %}Course details →{% endif %}</a>
-</article>
+{% assign c = include.course %}
+<details>
+  <summary><span>{% if page.lang == 'id' %}{{ c.name_id | default: c.name | escape }}{% else %}{{ c.name | escape }}{% endif %}</span></summary>
+  <div class="course-description">
+    <p>{{ c.desc[page.lang] | escape }}</p>
+    <a class="btn-detail" href="/{{ page.lang }}/teaching/{{ c.slug }}/">{% if page.lang == 'id' %}Detail Mata Kuliah{% else %}Course Details{% endif %} →</a>
+  </div>
+</details>

@@ -1,0 +1,4 @@
+{% for group in site.data.teaching.groups %}
+<p><strong>{{ group.label[page.lang] | escape }}</strong><br>
+{% for course in group.courses %}<a href="/{{ page.lang }}/teaching/{{ course.slug }}/">{% if page.lang == 'id' %}{{ course.name_id | default: course.name | escape }}{% else %}{{ course.name | escape }}{% endif %}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+{% endfor %}

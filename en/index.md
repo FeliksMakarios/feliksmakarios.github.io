@@ -15,7 +15,7 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
     <h1>Feliks Victor Parningotan Samosir</h1>
     <p class="hero-role">
       Full-time Lecturer of Informatics<br>
-      Faculty of AI and Data Science, Universitas Pelita Harapan
+      {{ site.author.affiliation }}
     </p>
     {% include hero-links.html %}
   </div>
@@ -23,7 +23,7 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
 
 ## About
 
-<p class="lead">I am a full-time lecturer in the Faculty of AI and Data Science, Universitas Pelita Harapan (UPH), Tangerang, Indonesia. My research investigates what fails when mainstream NLP and machine learning systems encounter underrepresented Indonesian contexts, especially low-resource local languages such as Batak Toba. I currently lead <a href="https://nlptoba.org/">the second phase of the Batak Toba project</a>, funded by a UPH internal grant.</p>
+<p class="lead">I am a full-time lecturer in the {{ site.author.affiliation }} (UPH), Tangerang, Indonesia. My research investigates what fails when mainstream NLP and machine learning systems encounter underrepresented Indonesian contexts, especially low-resource local languages such as Batak Toba. I currently lead <a href="https://nlptoba.org/">the second phase of the Batak Toba project</a>, funded by a UPH internal grant.</p>
 
 <dl class="about-facts">
   <dt>Research</dt>
@@ -32,8 +32,7 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
   <dt>Teaching</dt>
   <dd>{% include current-courses.html %}Since 2023 I have taught across the undergraduate Informatics curriculum. See semester history and available public resources on the <a href="/en/teaching/">Teaching</a> page. Explore AI and data science concepts through interactive visualizations in Indonesian on <a href="https://feliksmakarios.github.io/kupasai/">KupasAI</a>.
     <details class="about-more"><summary>All courses since 2023</summary>
-      <p><strong>Foundations:</strong> Introduction to Informatics &amp; Computing, Computer Organization &amp; Architecture, Object-Oriented Modeling, Database Systems, and Software Development.</p>
-      <p><strong>Data science and AI:</strong> Introduction to Data Science, Introduction to Artificial Intelligence, Introduction to Machine Learning, Advanced Machine Learning, Data Science Application Development Studio, and Natural Language Processing.</p>
+      {% include course-groups.html %}
     </details>
   </dd>
 
@@ -62,7 +61,7 @@ description: "Feliks Samosir — Lecturer and researcher in Natural Language Pro
 {% assign news_by_year = news | group_by_exp: "item", "item.date_str | append: '' | slice: 0, 4" %}
 
 <div class="news-timeline">
-{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} {% if year_group.items.size == 1 %}entry{% else %}entries{% endif %}</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="en" %}</span><div class="news-body"><strong>{{ item.title.en }}</strong><p>{{ item.text.en }}</p></div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Show {{ rest }} earlier items</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="en" %}</span><div class="news-body"><strong>{{ item.title.en }}</strong><p>{{ item.text.en }}</p></div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
+{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} {% if year_group.items.size == 1 %}entry{% else %}entries{% endif %}</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="en" %}</span><div class="news-body"><strong>{{ item.title.en }}</strong><p>{{ item.text.en }}</p>{% include news-papers.html %}</div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Show {{ rest }} earlier items</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="en" %}</span><div class="news-body"><strong>{{ item.title.en }}</strong><p>{{ item.text.en }}</p>{% include news-papers.html %}</div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
 </div>
 {% else %}
 <p class="muted-note">No recent news.</p>

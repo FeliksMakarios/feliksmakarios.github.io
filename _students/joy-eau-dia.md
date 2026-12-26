@@ -4,10 +4,8 @@ status: current
 cohort: "2023"
 year_graduated: ""
 title:
-  id: Eksperimen Multi-task Learning CLIP-IndoBERT Berbasis XAI untuk Dekoding
-    Metafora Sampul Tempo
-  en: XAI-based CLIP-IndoBERT Multi-task Learning Experiment for Decoding Tempo
-    Cover Metaphors
+  id: Eksperimen Multi-Task Learning CLIP-IndoBERT Berbasis Explainable Artificial Intelligence (XAI) untuk Dekoding Metafora Sampul Majalah Tempo
+  en: An Experiment in CLIP–IndoBERT Multi-Task Learning with Explainable Artificial Intelligence (XAI) for Decoding Metaphors on Tempo Magazine Covers
 area: domain-specific-nlp
 mentee_status: progress
 publications:

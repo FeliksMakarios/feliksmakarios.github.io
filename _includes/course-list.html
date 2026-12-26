@@ -1,0 +1,14 @@
+<div class="research-map course-list">
+{% for group in site.data.teaching.groups %}
+  <details class="map-area"{% if group.id == 'foundational' %} open{% endif %}>
+    <summary><span class="map-name">{{ group.label[page.lang] | escape }}</span><span class="map-meta">{{ group.courses.size }} {% if page.lang == 'id' %}mata kuliah{% else %}courses{% endif %}</span></summary>
+    <div class="map-body">
+      <div class="map-branches">
+      {% for course in group.courses %}
+        {% include course-card.html course=course %}
+      {% endfor %}
+      </div>
+    </div>
+  </details>
+{% endfor %}
+</div>
