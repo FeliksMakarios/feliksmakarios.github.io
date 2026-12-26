@@ -3,15 +3,15 @@
 [
   {% for p in site.pages %}{% assign start = p.url | slice: 0, 4 %}
     {% if start == prefix and p.title %}
-    ["page",{{ p.title | jsonify }},{{ p.description | default: p.subtitle | default: "" | jsonify }},{{ p.url | jsonify }}],
+    ["page",{{ p.title | jsonify }},{{ p.description | default: p.subtitle | default: "" | jsonify }},{{ p.url | jsonify }},{"course":{{ p.course_id | jsonify }},"area":{{ p.area_id | jsonify }}}],
     {% endif %}
   {% endfor %}
   {% for p in site.publications %}
     {% capture info %}{{ p.authors | join: ", " }} · {{ p.year }} · {{ p.venue }} {{ p.link }}{% endcapture %}
-    ["paper",{{ p.title | jsonify }},{{ info | jsonify }},"{{ prefix }}publications/#pub-{{ p.slug }}"],
+    ["paper",{{ p.title | jsonify }},{{ info | jsonify }},"{{ prefix }}publications/#pub-{{ p.slug }}",{"year":{{ p.year }},"venue":{{ p.venue_type | jsonify }}}],
   {% endfor %}
   {% for s in site.students %}
-    ["student",{{ s.name | jsonify }},{{ s.title[lang] | default: s.title.id | jsonify }},"{{ prefix }}students/#student-{{ s.slug }}"],
+    ["student",{{ s.name | jsonify }},{{ s.title[lang] | default: s.title.id | jsonify }},"{{ prefix }}students/#student-{{ s.slug }}",{"status":{{ s.status | jsonify }}}],
   {% endfor %}
   {% for a in site.data.research.areas %}
     {% for sub in a.sub_areas %}
@@ -19,10 +19,18 @@
       ["research",{{ sub.name[lang] | jsonify }},{{ context | jsonify }},"{{ prefix }}research/#map-{{ a.id }}-{{ sub.id }}"],
     {% endfor %}
     {% for topic in a.open_topics %}
-      ["topic",{{ topic.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#topic-{{ forloop.index }}"],
+      ["topic",{{ topic.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#topic-{{ forloop.index }}",{
+        "status":{{ topic.status | jsonify }},
+        "levelId":{{ topic.level | jsonify }},
+        "level":{{ site.data.finder.levels[topic.level][lang] | jsonify }},
+        "skills":{{ topic.skills | jsonify }},
+        "prereq":{{ topic.prereq[lang] | jsonify }},
+        "description":{{ topic.description[lang] | jsonify }},
+        "outcome":{{ topic.outcome[lang] | jsonify }}
+      }],
     {% endfor %}
     {% for project in a.projects %}
-      ["research",{{ project.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#project-{{ forloop.index }}"],
+      ["research",{{ project.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#project-{{ forloop.index }}",{"description":{{ project.description[lang] | jsonify }}}],
     {% endfor %}
   {% endfor %}
   {% for d in site.demos %}
@@ -39,5 +47,5 @@
   {% endfor %}
   ["research","NLP Batak Toba","Universal Dependencies · nlptoba.org","https://nlptoba.org/"],
   ["demo","KupasAI","AI · Data Science · Visualisasi interaktif","https://feliksmakarios.github.io/kupasai/"],
-  ["page",{{ site.author.name | jsonify }},"{{ site.author.institution }} · NLP · CV · ORCID","{{ prefix }}"]
+  ["page",{{ site.author.name | jsonify }},"{{ site.author.institution }} · NLP · CV · ORCID","{{ prefix }}",{"email":{{ site.author.email | jsonify }},"pdf":{{ site.author.cv | jsonify }}}]
 ]
