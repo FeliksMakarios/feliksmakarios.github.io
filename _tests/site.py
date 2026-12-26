@@ -13,6 +13,52 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_assistant(page, lang):
+    page.goto(f'/{lang}/')
+    page.keyboard.press('/')
+    page.focus('#search-tab')
+    page.keyboard.press('ArrowRight')
+    assert page.is_visible('#ask-panel')
+    page.keyboard.press('Tab')
+    assert page.is_visible('#ask-text:focus') or page.is_visible('.close-search:focus')
+    requests = []
+    def observe(req):
+        requests.append(req.url)
+    page.on('request', observe)
+
+    def ask(question):
+        page.fill('#ask-text', question)
+        page.press('#ask-text', 'Enter')
+        page.wait_for_selector('.ask-links a')
+        return page.inner_text('.ask-summary')
+
+    links = page.locator('.ask-links a')
+    page.locator('.ask-examples button').first.click()
+    page.wait_for_selector('.ask-links a[href*="#topic-"]')
+    assert 'python' in links.first.inner_text().lower()
+    ask('topik skripsi' if lang == 'id' else 'thesis topics')
+    topics = set(page.locator('.ask-links a[href*="#topic-"]').evaluate_all('(a) => a.map(x => x.href)'))
+    assert topics
+    ask('Berapa jumlah publikasi?' if lang == 'id' else 'How many publications?')
+    assert page.locator('.ask-links a[href*="#pub-"]').count() > 0
+    ask('CV')
+    assert page.is_visible('.ask-links a[href$=".pdf"]')
+    ask('xyznotfound999')
+    assert page.is_visible('.ask-links a[href$="/research/"]')
+    assert all(url.endswith(('/assistant.js', f'/search/{lang}.json')) for url in requests), requests
+    page.remove_listener('request', observe)
+    page.keyboard.press('Escape')
+    page.click('.search-trigger')
+    assert page.is_visible('#search-panel') and not page.input_value('#ask-text')
+    page.click('#ask-tab')
+    ask('Topik Batak Toba dengan Python')
+    links.first.click()
+    page.wait_for_selector('.topic-item:target[data-status="open"] details[open]')
+    page.goto(f'/{lang}/research/topics/')
+    expected = page.locator('#choices a[href*="#topic-"]').evaluate_all('(a) => a.map(x => x.href)')
+    assert topics == set(expected)
+
+
 def check_pages(page, lang):
     other = 'id' if lang == 'en' else 'en'
     page.goto(f'/{lang}/')
@@ -165,6 +211,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='_sit
         page.on('pageerror', lambda error: errors.append(str(error)))
         for lang in ('id', 'en'):
             check_pages(page, lang)
+            check_assistant(page, lang)
         for demo in Path('_site/demos').glob('*/index.html'):
             html = demo.read_text()
             assert 'rel="canonical"' in html and 'name="description"' in html

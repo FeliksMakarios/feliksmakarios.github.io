@@ -8,7 +8,7 @@
     page: t("Halaman", "Page"),
     paper: t("Publikasi", "Publication"),
     student: t("Mahasiswa", "Student"),
-    research: t("Proyek", "Project"),
+    research: t("Riset", "Research"),
     topic: t("Topik skripsi", "Thesis topic"),
     service: t("Pengabdian", "Outreach"),
     demo: "Demo",
@@ -17,13 +17,32 @@
   };
   const dialog = document.createElement("dialog");
   dialog.className = "site-search";
-  dialog.setAttribute("aria-labelledby", "search-title");
+  dialog.setAttribute(
+    "aria-label",
+    t("Pencarian dan asisten akademik", "Search and academic assistant"),
+  );
   dialog.innerHTML = `
- <div class="search-row"><label id="search-title" for="search-text">${t("Cari di situs", "Search site")}</label>
- <button type="button" aria-label="${t("Tutup", "Close")}">×</button></div>
- <input type="search" id="search-text" autofocus autocomplete="off" placeholder="${t("Cari topik, nama, judul, atau DOI", "Search topics, names, titles or DOIs")}">
+ <div class="search-row">
+ <div role="tablist" aria-label="Mode">
+ <button role="tab" id="search-tab" aria-selected="true" aria-controls="search-panel">${t("Cari", "Search")}</button>
+ <button role="tab" id="ask-tab" aria-selected="false" tabindex="-1" aria-controls="ask-panel">${t("Asisten Akademik", "Academic Assistant")}</button>
+ </div>
+ <button class="close-search" type="button" aria-label="${t("Tutup", "Close")}">×</button></div>
+ <div role="tabpanel" id="search-panel" aria-labelledby="search-tab">
+ <input aria-label="${t("Cari di situs", "Search site")}" type="search" id="search-text" autofocus autocomplete="off" placeholder="${t("Cari topik, nama, judul, atau DOI", "Search topics, names, titles or DOIs")}">
  <div class="search-row"><select aria-label="${t("Kategori", "Category")}"></select><span role="status"></span></div>
- <div class="search-results"></div>`;
+ <div class="search-results"></div></div>
+ <div role="tabpanel" id="ask-panel" aria-labelledby="ask-tab" hidden>
+ <form>
+ <label for="ask-text">${t("Apa yang ingin Anda ketahui?", "What would you like to know?")}</label>
+ <div class="ask-row"><input type="search" id="ask-text" required maxlength="320" autocomplete="off" placeholder="${t("Misalnya, topik skripsi Batak Toba", "Try Batak Toba thesis topics")}">
+ <button type="submit">${t("Tanya", "Ask")}</button></div>
+ </form>
+ <div class="ask-examples"></div>
+ <div class="ask-summary" role="status"></div>
+ <div class="search-results ask-links"></div>
+ <small class="ask-note">${t("Jawaban berasal dari data situs. Pertanyaan diproses di peramban Anda.", "Answers use site data. Questions are processed in your browser.")}</small>
+ </div>`;
   document.body.append(dialog);
   const input = dialog.querySelector("input"),
     category = dialog.querySelector("select"),
@@ -55,16 +74,19 @@
         terms.filter((term) => item.key.includes(term)).length
       );
     }
-    results.replaceChildren();
     status.textContent = matches.length
       ? matches.length + t(" hasil", " results")
       : t("Tidak ada hasil.", "No matches.");
-    for (const { kind, title, info, url } of matches) {
+    showLinks(results, matches);
+  }
+  function showLinks(container, rows) {
+    container.replaceChildren();
+    for (const { kind, title, info, url } of rows) {
       const a = document.createElement("a");
       a.href = url;
       const tag = document.createElement("span"),
         detail = document.createElement("small");
-      tag.textContent = labels[kind];
+      tag.textContent = labels[kind] || kind;
       detail.textContent = info;
       a.append(tag, document.createTextNode(title), detail);
       a.onclick = () => {
@@ -82,12 +104,128 @@
           if (a.hash === location.hash && a.hash) window.dispatchEvent(new Event("hashchange"));
         }
       };
-      results.append(a);
+      container.append(a);
     }
-    results.scrollTop = 0;
+    container.scrollTop = 0;
+  }
+
+  const tabs = [...dialog.querySelectorAll("[role=tab]")];
+  const ask = dialog.querySelector("#ask-text");
+  const examples = dialog.querySelector(".ask-examples");
+  const message = dialog.querySelector(".ask-summary");
+  const links = dialog.querySelector(".ask-links");
+  function selectTab(tab, focusField) {
+    for (const item of tabs) {
+      const selected = item === tab;
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      dialog.querySelector("#" + item.getAttribute("aria-controls")).hidden = !selected;
+    }
+    if (focusField) (tab === tabs[0] ? input : ask).focus();
+    else tab.focus();
+    dialog.scrollTop = 0;
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => selectTab(tab, true);
+    tab.onkeydown = (e) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      selectTab(tabs[e.key === "Home" ? 0 : e.key === "End" ? 1 : 1 - i], false);
+    };
+  });
+
+  let request = 0;
+  const prompts = [
+    t("Topik skripsi Batak Toba dengan Python", "Batak Toba thesis topics with Python"),
+    t("Apa saja bidang risetnya?", "What are the research areas?"),
+    t("Publikasi terbaru", "Latest publications"),
+    t("Mata kuliah yang diajarkan", "Courses taught"),
+    t("Berapa mahasiswa bimbingan?", "How many students are supervised?"),
+    t("Kontak untuk kolaborasi", "Contact for collaboration"),
+  ];
+  for (const prompt of prompts) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = prompt;
+    button.onclick = () => {
+      ask.value = prompt;
+      ask.form.requestSubmit();
+      ask.focus();
+    };
+    examples.append(button);
+  }
+  function clearAnswer() {
+    request++;
+    examples.hidden = false;
+    message.textContent = "";
+    links.replaceChildren();
+  }
+  ask.oninput = clearAnswer;
+  ask.onkeydown = (event) => {
+    if (event.key === "Escape" && !event.isComposing) {
+      event.preventDefault();
+      dialog.close();
+    }
+  };
+  ask.form.onsubmit = async (event) => {
+    event.preventDefault();
+    const question = normalize(ask.value);
+    if (!question) {
+      clearAnswer();
+      return;
+    }
+    const ticket = ++request;
+    examples.hidden = true;
+    links.replaceChildren();
+    message.textContent = t("Mencari…", "Looking up…");
+    try {
+      const [{ answer }, rows] = await Promise.all([import("./assistant.js"), loadIndex()]);
+      if (ticket !== request) return;
+      const result = answer(question, rows, id, normalize);
+      message.textContent = result.summary;
+      showLinks(links, result.rows);
+    } catch {
+      if (ticket === request)
+        message.textContent = t(
+          "Data tidak tersedia. Coba lagi.",
+          "Data unavailable. Please retry.",
+        );
+    }
+  };
+  dialog.addEventListener("close", () => {
+    ask.value = "";
+    clearAnswer();
+  });
+
+  let pending;
+  function loadIndex() {
+    if (index) return Promise.resolve(index);
+    if (!pending)
+      pending = fetch("/assets/search/" + (id ? "id" : "en") + ".json")
+        .then((response) => {
+          if (!response.ok) throw Error();
+          return response.json();
+        })
+        .then(
+          (rows) =>
+            (index = rows.map(([kind, title, info, url, meta = {}]) => ({
+              kind,
+              title,
+              info,
+              url,
+              meta,
+              key: normalize(title),
+              text: normalize(title + " " + info + " " + labels[kind]),
+            }))),
+        )
+        .finally(() => {
+          pending = null;
+        });
+    return pending;
   }
   async function open() {
     if (dialog.open) return;
+    selectTab(tabs[0], false);
     dialog.showModal();
     input.value = "";
     category.value = "";
@@ -98,16 +236,7 @@
     }
     status.textContent = t("Memuat…", "Loading…");
     try {
-      const response = await fetch("/assets/search/" + (id ? "id" : "en") + ".json");
-      if (!response.ok) throw Error();
-      index = (await response.json()).map(([kind, title, info, url]) => ({
-        kind,
-        title,
-        info,
-        url,
-        key: normalize(title),
-        text: normalize(title + " " + info + " " + labels[kind]),
-      }));
+      await loadIndex();
       render();
     } catch {
       status.textContent = t(
@@ -118,7 +247,7 @@
   }
   trigger.hidden = false;
   trigger.onclick = open;
-  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.querySelector(".close-search").onclick = () => dialog.close();
   input.oninput = category.onchange = render;
   input.onkeydown = (e) => {
     if (e.key === "Enter") results.firstElementChild?.click();
