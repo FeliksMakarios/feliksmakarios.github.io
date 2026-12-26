@@ -9,8 +9,7 @@ layout: default
 {% assign conferences = site.publications | where: "venue_type", "conference" %}
 <div class="academic-cv">
   <div class="cv-actions">
-    <a href="{{ a.cv }}">CV (PDF)</a>
-    <button type="button" onclick="window.print()">{% if lang == 'id' %}Cetak atau simpan PDF{% else %}Print or save PDF{% endif %}</button>
+    <button type="button" onclick="window.print()">{% if lang == 'id' %}Cetak CV{% else %}Print CV{% endif %}</button>
   </div>
   <header>
     <h1>{{ a.name }}</h1>
@@ -33,9 +32,7 @@ layout: default
     {% endfor %}{% endfor %}
   </ul>
   <h2>{% if lang == 'id' %}Pengajaran{% else %}Teaching{% endif %}</h2>
-  {% for group in site.data.teaching.groups %}
-    <p>{% for course in group.courses %}<a href="/{{ lang }}/teaching/{{ course.slug }}/">{% if lang == 'id' %}{{ course.name_id | default: course.name | escape }}{% else %}{{ course.name | escape }}{% endif %}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-  {% endfor %}
+  {% include course-groups.html %}
   <h2>{% if lang == 'id' %}Publikasi{% else %}Publications{% endif %} ({{ site.publications.size }})</h2>
   {% assign papers = site.publications | sort: "year" | reverse %}
   <ol>{% for paper in papers %}

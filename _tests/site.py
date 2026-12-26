@@ -53,7 +53,7 @@ def check_assistant(page, lang):
     assert page.locator('.ask-links a[href*="#topic-"]').count() > 0
     assert all('python' in t.lower() for t in page.locator('.ask-links a[href*="#topic-"] small').all_text_contents())
     ask('CV')
-    assert page.is_visible('.ask-links a[href$=".pdf"]')
+    assert page.is_visible('.ask-links a[href$="/cv/"]')
     ask('xyznotfound999')
     assert page.is_visible('.ask-links a[href$="/research/"]')
     assert all(url.endswith(('/assistant.js', f'/search/{lang}.json')) for url in requests), requests
@@ -97,11 +97,19 @@ def check_pages(page, lang):
     page.click('.hero-links a[href$="/cv/"]')
     counts = list(map(int, page.locator('.cv-counts dd').all_text_contents()))
     assert sum(counts[:2]) == page.locator('.academic-cv ol li').count() > 0
-    assert page.locator('.academic-cv a[href$=".pdf"]').count() == 1
+    assert page.locator('.academic-cv a[href$=".pdf"]').count() == 0
     page.goto(f'/{lang}/teaching/')
-    page.locator('.pub-filter button').nth(1).click()
-    assert page.locator('.primary .area-grid:visible').count() == 1
+    assert page.locator('.course-list > details[open]').count() == 1
+    assert page.is_visible('.course-list > details:first-child details summary')
+    assert not page.locator('.course-list details details[open]').count()
+    page.locator('.course-list details details summary').first.click()
+    assert page.is_visible('.course-description .btn-detail')
     page.click('.rail-toggle')
+    term = page.locator('.semester-panel > details[open] > details[open]')
+    assert term.locator('summary').inner_text() == 'Genap 2026/2027'
+    assert term.locator('a').count() == 3
+    term.locator('summary').click()
+    page.locator('.semester-panel summary', has_text='Ganjil 2026/2027').click()
     page.click('.rail a[href*="natural-language-processing/"]')
     assert page.url.endswith(f'/{lang}/teaching/natural-language-processing/')
     assert page.is_visible('.primary a[href="/demos/visualisasi-interaktif-nlp/"]')
@@ -111,6 +119,7 @@ def check_pages(page, lang):
     page.goto(f'/{lang}/research/#community-engagement')
     assert page.is_visible('.rail #community-engagement')
     assert page.locator('.rail .research-extra').count() == 2
+    assert page.locator('.rail .research-extra').first.locator('#community-engagement').count() == 1
     page.goto(f'/{lang}/research/#map-low-resource-languages-corpus-construction')
     assert page.is_visible('#map-low-resource-languages-corpus-construction[open] .map-leaf')
     branch = page.locator('.map-branches summary').first

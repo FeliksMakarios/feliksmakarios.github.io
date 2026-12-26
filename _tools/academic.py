@@ -56,9 +56,11 @@ def validate():
         link = p.get("link") or ""
         if not link.startswith(("https://", "http://")) or ("doi.org/" in link and not doi(link)):
             errors.append(f"{path}: invalid publication link")
+        if p.get("doi") and not doi(p["doi"]):
+            errors.append(f"{path}: invalid DOI")
         for label, value, seen in [
             ("slug", p.get("slug"), slugs), ("title", key(p.get("title") or ""), titles),
-            ("DOI", doi(link), dois)
+            ("DOI", doi(p.get("doi") or link), dois)
         ]:
             if value and value in seen:
                 errors.append(f"{path}: duplicate {label} {value}")
@@ -73,6 +75,9 @@ def validate():
             if slug not in slugs:
                 errors.append(f"{path}: unknown publication {slug}")
     for path, n in records("news"):
+        for slug in n.get("publications") or []:
+            if slug not in slugs:
+                errors.append(f"{path}: unknown publication {slug}")
         if not n.get("date_str") or not all((n.get(k) or {}).get(l) for k in ("text", "title") for l in ("en", "id")):
             errors.append(f"{path}: missing date or translation")
     if errors:
@@ -149,7 +154,7 @@ def prepare(item, code, area, sub, titles):
     slug = f"paper-{year}-" + hashlib.sha256(code.encode()).hexdigest()[:12]
     paper = dict(slug=slug, title=title, authors=authors, venue=venue, venue_type=kind,
                  year=year, link="https://doi.org/" + quote(code, safe="/"), area=area, sub_area=sub)
-    news = dict(date_str=date.today().isoformat(),
+    news = dict(publications=[slug], date_str=date.today().isoformat(),
                 title={"en": "Publication · " + venue, "id": "Publikasi · " + venue},
                 text={"en": f'The paper “{title}” appeared in {venue} ({year}).',
                       "id": f'Artikel “{title}” terbit di {venue} ({year}).'})

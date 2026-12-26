@@ -10,7 +10,7 @@ authors:
 - F.V.P. Samosir
 - A.R. Mitra
 venue: 2026 International Conference on Current Research in Artificial Intelligence
-  and Data Science (ICCRAIDS), Purwokerto, April 2026
+  and Data Science (ICCRAIDS), Purwokerto, April 2026, pp. 1-5
 venue_type: conference
 year: 2026
 link: https://doi.org/10.1109/ICCRAIDS67816.2026.11519675

@@ -16,4 +16,6 @@ text:
     Penelitian ini membandingkan model bagging, boosting, dan stacking untuk
     memprediksi indeks kualitas udara Singapura dari 34 indikator sosioekonomi
     bulanan. Saya bertindak sebagai penulis korespondensi.'
+publications:
+  - aqi-socioeconomic-comtech-2026
 ---

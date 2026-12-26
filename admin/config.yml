@@ -46,6 +46,11 @@ collections:
         widget: "string"
         hint: "YYYY-MM-DD or YYYY-MM"
         pattern: ['^\d{4}-\d{2}(-\d{2})?$', "Use YYYY-MM-DD or YYYY-MM, e.g. 2026-08-01"]
+      - label: "Linked publication slugs"
+        name: "publications"
+        widget: "list"
+        required: false
+        field: { label: "Publication slug", name: "slug", widget: "string" }
       # Not named "body": Decap treats a field called body as the file's
       # Markdown content (a plain string), so an EN/ID object there fails to save.
       - label: "Body"
@@ -94,6 +99,7 @@ collections:
         default: "conference"
       - { label: "Year", name: "year", widget: "number", value_type: "int" }
       - { label: "Link (DOI or publisher URL)", name: "link", widget: "string", required: false }
+      - { label: "DOI when linking directly to publisher", name: "doi", widget: "string", required: false }
       - label: "PDF"
         name: "pdf"
         widget: "file"
@@ -160,6 +166,7 @@ collections:
         default: "alumni"
       - { label: "Cohort / Year", name: "cohort", widget: "string", required: false }
       - { label: "Year graduated", name: "year_graduated", widget: "number", value_type: "int", required: false }
+      - { label: "Month graduated", name: "month_graduated", widget: "number", min: 1, max: 12, value_type: "int", required: false }
       - label: "Thesis title"
         name: "title"
         widget: "object"

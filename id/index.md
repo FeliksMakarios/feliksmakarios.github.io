@@ -15,7 +15,7 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
     <h1>Feliks Victor Parningotan Samosir</h1>
     <p class="hero-role">
       Dosen Tetap Informatika<br>
-      Fakultas AI dan Data Science, Universitas Pelita Harapan
+      {{ site.author.affiliation_id }}
     </p>
     {% include hero-links.html %}
   </div>
@@ -23,7 +23,7 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
 
 ## Tentang saya
 
-<p class="lead">Saya dosen tetap di Fakultas AI dan Data Science, Universitas Pelita Harapan (UPH), Tangerang. Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili, terutama bahasa lokal minim sumber daya seperti Batak Toba. Saat ini saya memimpin <a href="https://nlptoba.org/">riset Batak Toba tahap kedua</a> yang didanai hibah internal UPH.</p>
+<p class="lead">Saya dosen tetap di {{ site.author.affiliation_id }} (UPH), Tangerang. Riset saya mempelajari apa yang patah ketika sistem NLP dan pemelajaran mesin arus utama bertemu dengan konteks Indonesia yang kurang terwakili, terutama bahasa lokal minim sumber daya seperti Batak Toba. Saat ini saya memimpin <a href="https://nlptoba.org/">riset Batak Toba tahap kedua</a> yang didanai hibah internal UPH.</p>
 
 <dl class="about-facts">
   <dt>Riset</dt>
@@ -32,8 +32,7 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
   <dt>Pengajaran</dt>
   <dd>{% include current-courses.html %}Sejak 2023 saya mengampu mata kuliah lintas kurikulum Informatika S1. Lihat riwayat semester dan materi publik yang tersedia di halaman <a href="/id/teaching/">Pengajaran</a>. Di <a href="https://feliksmakarios.github.io/kupasai/">KupasAI</a>, Anda bisa mencoba visualisasi interaktif untuk mempelajari AI dan sains data.
     <details class="about-more"><summary>Semua mata kuliah sejak 2023</summary>
-      <p><strong>Mata kuliah dasar:</strong> Pengantar Informatika &amp; Komputasi, Organisasi &amp; Arsitektur Komputer, Pemodelan Berorientasi Objek, Sistem Basis Data, dan Pengembangan Piranti Lunak.</p>
-      <p><strong>Data science dan kecerdasan buatan:</strong> Pengantar Data Science, Pengantar Kecerdasan Buatan, Pengantar Pemelajaran Mesin, Pemelajaran Mesin Lanjut, Studio Pengembangan Aplikasi Data Science, dan Pemrosesan Bahasa Alami.</p>
+      {% include course-groups.html %}
     </details>
   </dd>
 
@@ -62,7 +61,7 @@ description: "Feliks Samosir — Dosen dan peneliti Natural Language Processing 
 {% assign news_by_year = news | group_by_exp: "item", "item.date_str | append: '' | slice: 0, 4" %}
 
 <div class="news-timeline">
-{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} entri</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Tampilkan {{ rest }} kabar sebelumnya</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p></div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
+{% for year_group in news_by_year %}{% if year_group.name == latest_year %}<details class="year-group" open>{% else %}<details class="year-group">{% endif %}<summary class="year-summary"><span class="year-label">{{ year_group.name }}</span><span class="year-count">{{ year_group.items.size }} entri</span></summary>{% assign rest = year_group.items.size | minus: 5 %}<ul class="news-list">{% for item in year_group.items limit: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p>{% include news-papers.html %}</div></li>{% endfor %}</ul>{% if rest > 0 %}<details class="news-more"><summary>Tampilkan {{ rest }} kabar sebelumnya</summary><ul class="news-list">{% for item in year_group.items offset: 5 %}<li class="news-item" id="news-{{ item.slug }}"><span class="news-date">{% include date-label.html date=item.date_str lang="id" %}</span><div class="news-body"><strong>{{ item.title.id }}</strong><p>{{ item.text.id }}</p>{% include news-papers.html %}</div></li>{% endfor %}</ul></details>{% endif %}</details>{% endfor %}
 </div>
 {% else %}
 <p class="muted-note">Belum ada kabar terbaru.</p>

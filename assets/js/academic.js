@@ -114,37 +114,7 @@
     choose(0);
   } else if (menu === "teaching") {
     if (slug) headingLinks();
-    else {
-      const b = box(t("Semester ini", "This semester")),
-        groups = all(".primary>.area-grid");
-      all(".course-card .course-badge").forEach((badge) => {
-        const a = badge.closest(".course-card").querySelector("h3 a");
-        link(b, a.getAttribute("href"), a.textContent);
-      });
-      if (!b.querySelector("a")) b.remove();
-      if (groups.length) {
-        const tabs = node("div", "pub-filter");
-        tabs.setAttribute("role", "group");
-        tabs.setAttribute("aria-label", t("Kelompok mata kuliah", "Course groups"));
-        groups[0].previousElementSibling.before(tabs);
-        [t("Semua", "All"), ...groups.map((g) => g.previousElementSibling.textContent)].forEach(
-          (name, i) => {
-            const btn = node("button", "", name);
-            btn.onclick = () => {
-              groups.forEach((g, j) => {
-                g.hidden = g.previousElementSibling.hidden = i !== 0 && i !== j + 1;
-              });
-              [...tabs.children].forEach((x) => {
-                x.classList.toggle("active", x === btn);
-                x.setAttribute("aria-pressed", x === btn);
-              });
-            };
-            tabs.append(btn);
-          },
-        );
-        tabs.firstChild.click();
-      }
-    }
+    else side.append(q(".semester-panel"));
     resources();
   } else if (menu === "research") {
     if (slug) headingLinks();

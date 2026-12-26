@@ -3,10 +3,8 @@ name: Rafelixa Reynard Isak
 status: current
 cohort: "2023"
 title:
-  id: Klasifikasi Toksisitas dan Polarisasi pada Komentar Politik Code Mixed
-    Berbahasa Indonesia Menggunakan IndoBERTweet
-  en: Classification of Toxicity and Polarization in Code-Mixed Indonesian
-    Political Comments Using IndoBERTweet
+  id: Identifikasi Sasaran dan Kata Kasar Berbasis Sequence Labeling pada Komentar Toksik Berbahasa Indonesia
+  en: Identifying Targets and Offensive Words in Toxic Indonesian Comments Using Sequence Labeling
 area: domain-specific-nlp
 mentee_status: proposal
 publications:

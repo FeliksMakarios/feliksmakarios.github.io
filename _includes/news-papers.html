@@ -1,0 +1,6 @@
+{%- for slug in item.publications -%}
+  {%- assign paper = site.publications | where: "slug", slug | first -%}
+  {%- if paper -%}
+    <p class="news-paper"><a href="/{{ page.lang }}/publications/#pub-{{ slug }}">{{ paper.title | escape }}</a></p>
+  {%- endif -%}
+{%- endfor -%}
