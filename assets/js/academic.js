@@ -296,7 +296,7 @@
     for (let parent = el.parentElement; parent; parent = parent.parentElement) {
       if (parent.matches("details")) parent.open = true;
     }
-    if (el.matches(".topic-item,.news-item")) el.querySelector("details").open = true;
+    if (el.matches(".topic-item,.news-item,.mentees .student-item")) el.querySelector("details").open = true;
     if (el.closest(".about-facts dd")) {
       const idx = all(".about-facts dd").indexOf(el.closest("dd"));
       all(".profile-topics button")[idx]?.click();

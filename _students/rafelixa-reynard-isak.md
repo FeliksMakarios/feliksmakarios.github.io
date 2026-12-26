@@ -7,6 +7,4 @@ title:
   en: Identifying Targets and Offensive Words in Toxic Indonesian Comments Using Sequence Labeling
 area: domain-specific-nlp
 mentee_status: proposal
-publications:
-- disease-indobert-2026
 ---

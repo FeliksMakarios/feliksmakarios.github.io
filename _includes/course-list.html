@@ -1,7 +1,24 @@
 <div class="research-map course-list">
 {% for group in site.data.teaching.groups %}
+  {% assign active_names = "" | split: "," %}
+  {% for course in group.courses %}
+    {% assign active = course.offerings | where: "current", true | first %}
+    {% if active %}
+      {% assign label = course.name %}
+      {% if page.lang == "id" %}{% assign label = course.name_id | default: course.name %}{% endif %}
+      {% assign active_names = active_names | push: label %}
+    {% endif %}
+  {% endfor %}
   <details class="map-area"{% if group.id == 'foundational' %} open{% endif %}>
-    <summary><span class="map-name">{{ group.label[page.lang] | escape }}</span><span class="map-meta">{{ group.courses.size }} {% if page.lang == 'id' %}mata kuliah{% else %}courses{% endif %}</span></summary>
+    <summary>
+      <span>
+        <span class="map-name">{{ group.label[page.lang] | escape }}</span>
+        {% if active_names.size > 0 %}
+          <span class="course-preview">{% if page.lang == "id" %}Semester ini{% else %}This semester{% endif %} · {{ active_names | join: " · " | escape }}</span>
+        {% endif %}
+      </span>
+      <span class="map-meta">{{ group.courses.size }} {% if page.lang == 'id' %}mata kuliah{% else %}courses{% endif %}</span>
+    </summary>
     <div class="map-body">
       <div class="map-branches">
       {% for course in group.courses %}

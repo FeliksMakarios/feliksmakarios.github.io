@@ -8,6 +8,4 @@ title:
   en: An Experiment in CLIP–IndoBERT Multi-Task Learning with Explainable Artificial Intelligence (XAI) for Decoding Metaphors on Tempo Magazine Covers
 area: domain-specific-nlp
 mentee_status: progress
-publications:
-- lecture-summarization-2026
 ---

@@ -140,6 +140,15 @@ groups:
       code: INF20163
     - term: Genap 2023/2024
       code: INF20163
+  - slug: ai-app-studio
+    name: Artificial Intelligence Application Development Studio
+    name_id: Studio Pengembangan Aplikasi Kecerdasan Artifisial
+    desc:
+      en: A project course on designing, building, and evaluating AI applications.
+      id: Mata kuliah berbasis proyek untuk merancang, membangun, dan mengevaluasi aplikasi kecerdasan artifisial.
+    offerings:
+    - term: Genap 2026/2027
+      current: true
   - slug: computational-intelligence
     name: Computational Intelligence
     name_id: Kecerdasan Komputasional
@@ -175,15 +184,6 @@ groups:
     desc:
       en: Digital image representation, enhancement, filtering, and segmentation.
       id: Representasi citra digital, perbaikan kualitas citra, pemfilteran, dan segmentasi.
-    offerings:
-    - term: Genap 2026/2027
-      current: true
-  - slug: ai-app-studio
-    name: Artificial Intelligence Application Development Studio
-    name_id: Studio Pengembangan Aplikasi Kecerdasan Artifisial
-    desc:
-      en: A project course on designing, building, and evaluating AI applications.
-      id: Mata kuliah berbasis proyek untuk merancang, membangun, dan mengevaluasi aplikasi kecerdasan artifisial.
     offerings:
     - term: Genap 2026/2027
       current: true
