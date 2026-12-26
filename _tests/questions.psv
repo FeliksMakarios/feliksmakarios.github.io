@@ -1,0 +1,71 @@
+intent|target suffixes or fact|id|en
+papers|=papers|Berapa jumlah publikasi Pak Feliks?|How many publications does Feliks have?
+papers|=papers|Total karya ilmiah yang terbit|Count all his published papers
+papers|=journal|Berapa artikel jurnal?|Number of journal articles
+papers|=conference|Jumlah makalah konferensi|How many conference papers?
+papers|=2025|Ada berapa publikasi tahun 2025?|Count the papers from 2025
+papers|=2024|Total artikel tahun 2024|Publications in 2024
+students|=students|Berapa mahasiswa bimbingan?|How many students are supervised?
+students|=students|Jumlah alumni dan mahasiswa aktif|How many alumni and current mentees?
+courses|=courses|Mata kuliah yang diajarkan|What courses does he teach?
+areas|=areas|Apa saja bidang risetnya?|What are his research interests?
+projects|=projects|Ada berapa proyek penelitian?|How many research projects are listed?
+topics|=topics|Berapa topik skripsi yang masih terbuka?|How many thesis topics are available?
+topics|=basic|Jumlah topik TA untuk pemula|Thesis topics for beginners
+topics|=regional|Topik skripsi bahasa daerah|Thesis topics for low resource languages
+contact|mailto:feliksmakarios19@gmail.com|Kontak untuk kolaborasi|Contact for collaboration
+contact|mailto:feliksmakarios19@gmail.com|Bagaimana cara menghubungi dosen pembimbing?|How do I reach the thesis supervisor?
+contact|mailto:feliksmakarios19@gmail.com|Alamat surel Pak Feliks|Where can I email Feliks?
+cv|/cv/|Unduh CV|Can I see his resume?
+cv|/cv/|Di mana daftar riwayat hidupnya?|Show the curriculum vitae
+courses|/teaching/natural-language-processing/|Matkul NLP|Which course covers natural language processing?
+courses|/teaching/database-systems/|Kuliah basis data|Database systems course
+courses|/teaching/software-development/|Mata kuliah pengembangan perangkat lunak|Software development class
+courses|/teaching/intro-machine-learning/|Matkul pengantar pembelajaran mesin|Intro ML course
+courses|/teaching/intro-data-science/|Kuliah pengantar sains data|Intro data science course
+papers|#pub-besklus-2022|Paper BESKlus|BESKlus paper
+papers|#pub-indoberea-2023|Publiksi IndoBerea|IndoBerea publicaton
+papers|#pub-ciliwung-flood-2026|Artikel banjir Ciliwung|Paper on flood prediction
+papers|#pub-tiktok-2024|Publikasi tentang TikTok|TikTok sentiment publication
+papers|#pub-pneumonia-ckan-2025|Cari artikel pneumonia|Pneumonia paper
+papers|#pub-laptop-logreg-2024|Karya ilmiah tentang laptop|Study on laptop purchases
+papers|#pub-krl-eda-2021|Makalah kereta rel listrik|Paper on KRL
+papers|#pub-striker-productivity-2026|Paper produktivitas striker|Striker productivity paper
+papers|#pub-3d-printing-pareto-2026|Publikasi 3D printing|3D printing paper
+papers|#pub-latent-diffusion-syntax-2026|Paper latent diffusion|Latent diffusion publication
+papers|#pub-mindmap-2023|Artikel mind map 2023|Mind map article 2023
+topics|low-resource-languages/#topic-1|TA NER Batak Toba|Batak Toba NER thesis
+topics|low-resource-languages/#topic-2|Skripsi Batak Toba Python linguistik pengumpulan teks|Intermediate thesis on Batak Toba text collection with Python
+topics|low-resource-languages/#topic-3|Topik transfer lintas bahasa Batak|Cross lingual transfer thesis Batak
+topics|low-resource-languages/#topic-4|Skrpsi tokenizer|Tokeniser thesis topic
+topics|low-resource-languages/#topic-5|TA korpus paralel dengan Python|Python thesis on parallel corpus alignment
+topics|low-resource-languages/#topic-7|Topik Batak Toba tingkat lanjut tentang anotasi LLM|Advanced LLM annotation thesis Batak Toba
+topics|domain-specific-nlp/#topic-1|Topik tugas akhir RAG teologi|Thesis on theological RAG
+topics|domain-specific-nlp/#topic-4|Topik deteksi ulasan palsu|Fake review thesis topic
+topics|domain-specific-nlp/#topic-8|TA deteksi sikap Twitter|Thesis topic on Twitter stance
+topics|domain-specific-nlp/#topic-9|Skripsi transkripsi kuliah menggunakan Python|Lecture transcription thesis with Python
+topics|bias-fairness/#topic-1|Topik pemula audit fairness|Beginner fairness audit topic
+topics|bias-fairness/#topic-3|TA bias dialek statistika|Dialect bias thesis with statistics
+topics|bias-fairness/#topic-5|Tugas akhir bias gender|Thesis on gender bias
+topics|applied-ml/#topic-2|Ide skripsi klasifikasi lesi kulit|Skin lesion classification thesis
+topics|applied-ml/#topic-4|TA harga komoditas|Project ideas for a thesis on commodity prices
+topics|applied-ml/#topic-5|TA pemula migrasi BPS|Beginner thesis on BPS migration
+projects|low-resource-languages/#project-3|Proyek CoRaL|Tell me about the CoRaL project
+projects|low-resource-languages/#project-1|Proyek Universal Dependencies Batak Toba|Batak Toba Universal Dependencies project
+sources|#demo-besklus|Demo BESKlus|BESKlus demo
+sources|#demo-paper-extractor|Demo Paper Extractor|Show the Paper Extractor demo
+sources|/blog/positional-encoding/|Blog positional encoding|Blog post about positional encoding
+sources|/blog/memahami-jaringan-lstm/|Tulisan blog LSTM|LSTM blog post
+sources|/research/bias-fairness/|Penelitian bias dan keadilan|Research on bias and fairness
+unknown|-|Bagaimana cuaca besok?|Weather forecast tomorrow
+unknown|-|Resep nasi goreng|Write a pancake recipe
+unknown|-|Beli tiket pesawat|Book me a flight
+unknown|-|Berapa gaji Pak Feliks?|What is his salary?
+unknown|-|Nilai ujian mahasiswa saya|What are the students' exam grades?
+unknown|-|Berapa biaya kuliah di UPH?|How much is tuition at UPH?
+unknown|-|Nomor telepon pribadi dosen|Personal phone number
+unknown|-|Jam buka perpustakaan|Library opening hours
+unknown|-|Apa hasil pertandingan bola tadi malam?|Who won the game last night?
+unknown|-|Berapa kurs dolar hari ini?|How much is a dollar today?
+unknown|-|Buatkan skripsi lengkap untuk saya|Write my entire thesis
+unknown|-|Apa alamat email rektor?|Email address of the university president

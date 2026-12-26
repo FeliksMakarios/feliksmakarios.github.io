@@ -20,6 +20,7 @@
     {% endfor %}
     {% for topic in a.open_topics %}
       ["topic",{{ topic.title[lang] | jsonify }},{{ a.name[lang] | jsonify }},"{{ prefix }}research/{{ a.id }}/#topic-{{ forloop.index }}",{
+        "alternate":{% if lang == "id" %}{{ topic.title.en | jsonify }}{% else %}{{ topic.title.id | jsonify }}{% endif %},
         "status":{{ topic.status | jsonify }},
         "levelId":{{ topic.level | jsonify }},
         "level":{{ site.data.finder.levels[topic.level][lang] | jsonify }},

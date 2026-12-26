@@ -41,6 +41,17 @@ def check_assistant(page, lang):
     assert topics
     ask('Berapa jumlah publikasi?' if lang == 'id' else 'How many publications?')
     assert page.locator('.ask-links a[href*="#pub-"]').count() > 0
+    followups = page.locator('.ask-next button')
+    assert followups.count() > 0
+    year = followups.first.inner_text()
+    if year.isdigit():
+        followups.first.click()
+        page.wait_for_selector('.ask-links a[href*="#pub-"]')
+        assert year in page.input_value('#ask-text')
+        assert all(year in t for t in page.locator('.ask-links a[href*="#pub-"] small').all_text_contents())
+    ask('Skrpsi Batak Toba Python' if lang == 'id' else 'Theiss Batak Toba Python')
+    assert page.locator('.ask-links a[href*="#topic-"]').count() > 0
+    assert all('python' in t.lower() for t in page.locator('.ask-links a[href*="#topic-"] small').all_text_contents())
     ask('CV')
     assert page.is_visible('.ask-links a[href$=".pdf"]')
     ask('xyznotfound999')

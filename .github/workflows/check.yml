@@ -34,6 +34,12 @@ jobs:
       - name: Build with Jekyll
         run: bundle exec jekyll build --trace
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Evaluate local academic assistant
+        run: node _tests/evaluate.mjs _site/assets/js/assistant.js /tmp/assistant-results.json --check
+
       - name: Check links and images
         run: |
           gem install html-proofer -v "~> 5.0" --no-document
