@@ -1,6 +1,7 @@
 ---
 name: Kent Richi Korompis
 status: current
+mentee_status: proposal
 cohort: "2023"
 title:
   id: Implementasi Retrieval-Augmented Generation pada Website Informasi Student Engagement Points Berbasis Chatbot

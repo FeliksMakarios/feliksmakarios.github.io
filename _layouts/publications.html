@@ -36,8 +36,8 @@ layout: default
     {% assign types = pubs | map: "venue_type" | uniq %}
     {% for type in types %}<option value="{{ type }}">{% if page.lang == 'id' and type == 'journal' %}Jurnal{% elsif page.lang == 'id' and type == 'conference' %}Konferensi{% else %}{{ type | capitalize }}{% endif %}</option>{% endfor %}
   </select>
-  <span role="status"></span>
   <button type="button">{% if page.lang == 'id' %}Atur ulang{% else %}Reset{% endif %}</button>
+  <span role="status"></span>
 </div>
 <div class="pub-timeline">
   {% for year in years %}

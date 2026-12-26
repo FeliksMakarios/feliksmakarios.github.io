@@ -102,6 +102,16 @@ def check_pages(page, lang):
     assert page.locator('.course-list > details[open]').count() == 1
     assert page.is_visible('.course-list > details:first-child details summary')
     assert not page.locator('.course-list details details[open]').count()
+    for slug, group in [('ai-app-studio', 1), ('image-processing', 2)]:
+        category = page.locator('.course-list > details').nth(group)
+        course = category.locator(f'a[href$="/{slug}/"]')
+        assert course.count() == 1
+        assert category.locator('.course-preview').is_visible()
+        category.locator('summary').first.click()
+        assert not category.locator('.course-preview').is_visible()
+        category.locator('details').filter(has=page.locator(f'a[href$="/{slug}/"]')).locator('summary').click()
+        assert course.is_visible()
+        category.locator('summary').first.click()
     page.locator('.course-list details details summary').first.click()
     assert page.is_visible('.course-description .btn-detail')
     page.click('.rail-toggle')
@@ -157,6 +167,18 @@ def check_pages(page, lang):
     choices.first.locator('a').first.click()
     assert page.is_visible('.topic-item[data-status="open"] details[open] .topic-body')
     page.goto(f'/{lang}/students/')
+    assert not page.locator('.mentees details[open]').count()
+    assert not page.locator('.mentees .tag-pub').count()
+    for student in page.locator('.mentees .student-item').all():
+        name = student.locator('summary')
+        assert student.inner_text().strip() == name.inner_text().strip()
+        name.press('Enter')
+        assert student.locator('.student-title').is_visible()
+        assert student.locator('.student-cohort').is_visible()
+        assert student.locator('.tag-progress, .tag-proposal, .tag-open').is_visible()
+        name.press('Enter')
+    page.goto(f'/{lang}/students/#student-joy-eau-dia')
+    assert page.is_visible('#student-joy-eau-dia details[open] .tag-progress')
     page.click('.rail-toggle')
     assert sum(map(int, page.locator('.field-bar b').all_text_contents())) == page.locator('.student-item').count()
     field = page.locator('.field-bar').first
@@ -178,6 +200,9 @@ def check_pages(page, lang):
     assert page.locator('.pub-item').count() > 0
     assert page.locator('.pub-timeline details[open]').count() == 0
     assert sum(map(int, page.locator('.year-bar b').all_text_contents())) == page.locator('.pub-item').count()
+    reset = page.locator('.explore button').bounding_box()
+    kind = page.locator('#pub-type').bounding_box()
+    assert reset['x'] > kind['x'] and abs(reset['y'] - kind['y']) < 5
     page.fill('#pub-query', 'nonexistent-example-xyz')
     assert page.locator('.pub-item:visible').count() == 0
     page.fill('#pub-query', 'Samosir')

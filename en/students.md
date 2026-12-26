@@ -26,22 +26,7 @@ exist, are linked separately. If you are a past student and want to be listed
 
 {% assign current = site.students | where: "status", "current" | sort: "name" %}
 {% if current and current.size > 0 %}
-<ul class="student-list">
-  {% for s in current %}
-    <li class="student-item" id="student-{{ s.slug }}" data-area="{{ s.area }}">
-      <div class="student-header">
-        <span class="student-name">{{ s.name }}</span>
-        {% if s.cohort and s.cohort != "" %}<span class="student-cohort">Cohort {{ s.cohort }}</span>{% endif %}
-      </div>
-      <p class="student-title">{{ s.title.en }}</p>
-      <div class="student-meta">
-        {% if s.area and s.area != "" %}<a href="/en/research/{{ s.area }}/" class="tag tag-area">{% include area-label.html area=s.area lang="en" %}</a>{% endif %}
-        {% case s.mentee_status %}{% when "proposal" %}<span class="tag tag-proposal">Proposal</span>{% when "progress" %}<span class="tag tag-progress">In progress</span>{% when "defense" %}<span class="tag tag-progress">Defense</span>{% when "graduated" %}<span class="tag tag-open">Graduated</span>{% else %}<span class="tag tag-{{ s.status }}">Current</span>{% endcase %}
-        {% for pub_slug in s.publications %}{% assign pub = site.publications | where: "slug", pub_slug | first %}{% if pub %}{% if pub.link and pub.link != "" %}<a href="{{ pub.link }}" target="_blank" rel="noopener external" class="tag tag-pub" title="{{ pub.title | escape }}">Published · {{ pub.year }} ↗</a>{% else %}<span class="tag tag-pub" title="{{ pub.title | escape }}">Published · {{ pub.year }}</span>{% endif %}{% endif %}{% endfor %}
-      </div>
-    </li>
-  {% endfor %}
-</ul>
+{% include mentees.html %}
 <p class="muted-note current-empty" hidden>No current mentees in this area.</p>
 {% else %}
 <p class="muted-note">No current mentees.</p>

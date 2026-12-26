@@ -1,6 +1,7 @@
 ---
 name: Ronny Saputra
 status: current
+mentee_status: progress
 cohort: "2023"
 title:
   id: Sistem Ekstraksi Informasi Dokumen Identitas Indonesia Berbasis MLLM dengan Evaluasi Komparatif Antar Model

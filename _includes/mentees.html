@@ -1,0 +1,28 @@
+<ul class="student-list mentees research-map">
+  {% for s in current %}
+    <li class="student-item" id="student-{{ s.slug }}" data-area="{{ s.area }}">
+      <details class="map-area">
+        <summary><span class="student-name">{{ s.name | escape }}</span></summary>
+        <div class="map-body">
+          {% if s.cohort and s.cohort != "" %}
+            <span class="student-cohort">{% if page.lang == "id" %}Angkatan{% else %}Cohort{% endif %} {{ s.cohort }}</span>
+          {% endif %}
+          <p class="student-title">{{ s.title[page.lang] | escape }}</p>
+          <div class="student-meta">
+            {% if s.area and s.area != "" %}<a href="/{{ page.lang }}/research/{{ s.area }}/" class="tag tag-area">{% include area-label.html area=s.area lang=page.lang %}</a>{% endif %}
+            {% case s.mentee_status %}
+              {% when "proposal" %}<span class="tag tag-proposal">Proposal</span>
+              {% when "progress" %}<span class="tag tag-progress">{% if page.lang == "id" %}Sedang dikerjakan{% else %}In Progress{% endif %}</span>
+              {% when "defense" %}<span class="tag tag-progress">{% if page.lang == "id" %}Sidang{% else %}Defense{% endif %}</span>
+              {% when "graduated" %}<span class="tag tag-open">{% if page.lang == "id" %}Lulus{% else %}Graduated{% endif %}</span>
+            {% endcase %}
+            {% for slug in s.publications %}
+              {% assign pub = site.publications | where: "slug", slug | first %}
+              {% if pub %}<a href="/{{ page.lang }}/publications/#pub-{{ slug }}" class="tag tag-pub" title="{{ pub.title | escape }}">{% if page.lang == "id" %}Terpublikasi{% else %}Published{% endif %} · {{ pub.year }}</a>{% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      </details>
+    </li>
+  {% endfor %}
+</ul>
