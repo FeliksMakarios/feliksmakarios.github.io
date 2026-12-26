@@ -184,3 +184,21 @@ python _tools/links.py
 ```
 
 Validation checks publication identifiers and metadata, area relationships, student references, open topic tags and bilingual news. The external APIs are independent of the public site build.
+
+## Local Academic Assistant evaluation
+
+Open the search dialog and select Academic Assistant. The browser builds a weighted BM25 index on first use and reuses it until the page is unloaded. Queries stay on the device. The assistant filters open thesis topics using metadata, supports common bilingual terms, corrects unambiguous single edits in longer words and offers refinements based on returned records. It does not retain conversation history. Complex queries may need fewer keywords.
+
+After the Jekyll build, run the regression check with Node 22.12+.
+
+```sh
+node _tests/evaluate.mjs _site/assets/js/assistant.js /tmp/assistant-results.json --check
+```
+
+The two pipe-delimited fixtures contain 90 paired ID/EN scenarios. The first 140 questions supported development. The next 40 were tested separately before expanding the bilingual dictionary. Both sets now serve as regression cases. They are synthetic examples, not a sample of actual visitor queries. Review source labels when slugs or topic ordering change.
+
+- Intent accuracy uses all 180 cases. The previous assistant's intent is inferred from its localized response for baseline comparisons.
+- For 116 retrieval queries, average the fraction of annotated URL suffixes in the first five results per question. MRR uses the rank of the first annotated URL in the returned list. Most labels identify one required destination, not every plausible source.
+- For 32 structured questions, compare the complete sequence of counts to values calculated from the built collections. This verifies consistency, not the underlying research data.
+- For 32 out-of-scope queries, check for the unknown intent.
+- CI thresholds are 90% intent accuracy, 90% Recall@5, 0.80 MRR, 100% structured answers and 90% out-of-scope handling. The runner reports engine latency separately from browser rendering. The browser test in `_tests/site.py` exercises refinement, keyboard access, typo tolerance and topic availability.

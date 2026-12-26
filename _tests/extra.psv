@@ -1,0 +1,21 @@
+intent|target suffixes or fact|id|en
+papers|=2026|Tahun 2026 ada berapa publikasi?|How many publications in 2026?
+topics|=basic|Berapa topik skripsi pemula yang tersedia?|How many beginner topics are open?
+papers|#pub-beauty-2024|Artikel beauty product reviews|Beauty product reviews paper
+papers|#pub-air-quality-ensemble-2025,#pub-air-quality-xai-2025|Makalah air quality 2025|2025 papers on air quality
+papers|#pub-doc-class-2025|Artikel klasifikasi dokumen pribadi|Publications on personal document classification
+papers|#pub-disease-indobert-2026|Ada paper disease classification?|Find a publication on disease classification
+topics|bias-fairness/#topic-4|Topik bias agama|Religious bias thesis
+topics|applied-ml/#topic-6|Skripsi dompet digital|Any thesis topics on e wallet transactions?
+topics|low-resource-languages/#topic-1|Skrispi tentang NER|Is there a Batak NER theiss?
+topics|domain-specific-nlp/#topic-5|Topik peringkasan abstraktif|Abstractive summarization thesis ideas
+courses|/teaching/computational-intelligence/|Matkul kecerdasan komputasional|Computational intelligence course
+sources|#demo-hairtype-classifier|Demo hair type|Hair type demo
+sources|/blog/seq2seq-dan-attention/|Blog seq2seq dan attention|Seq2seq attention blog
+projects|domain-specific-nlp/#project-1|Proyek mind map|Mind map research project
+contact|mailto:feliksmakarios19@gmail.com|Bisakah saya menghubungi Pak Feliks lewat surel?|Who do I contact about joint research?
+cv|/cv/|Tampilkan curriculum vitae|Where is the CV PDF?
+unknown|-|Pesankan kopi susu|Order coffee for me
+unknown|-|Siapa presiden Amerika?|Who won the US election?
+unknown|-|Kapan pendaftaran UPH dibuka?|When do admissions open?
+unknown|-|Berapa harga laptop gaming?|What is the current price of a gaming laptop?

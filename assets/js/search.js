@@ -41,6 +41,7 @@
  <div class="ask-examples"></div>
  <div class="ask-summary" role="status"></div>
  <div class="search-results ask-links"></div>
+ <div class="ask-next"></div>
  <small class="ask-note">${t("Jawaban berasal dari data situs. Pertanyaan diproses di peramban Anda.", "Answers use site data. Questions are processed in your browser.")}</small>
  </div>`;
   document.body.append(dialog);
@@ -114,6 +115,7 @@
   const examples = dialog.querySelector(".ask-examples");
   const message = dialog.querySelector(".ask-summary");
   const links = dialog.querySelector(".ask-links");
+  const next = dialog.querySelector(".ask-next");
   function selectTab(tab, focusField) {
     for (const item of tabs) {
       const selected = item === tab;
@@ -159,6 +161,7 @@
     examples.hidden = false;
     message.textContent = "";
     links.replaceChildren();
+    next.replaceChildren();
   }
   ask.oninput = clearAnswer;
   ask.onkeydown = (event) => {
@@ -177,6 +180,7 @@
     const ticket = ++request;
     examples.hidden = true;
     links.replaceChildren();
+    next.replaceChildren();
     message.textContent = t("Mencari…", "Looking up…");
     try {
       const [{ answer }, rows] = await Promise.all([import("./assistant.js"), loadIndex()]);
@@ -184,6 +188,19 @@
       const result = answer(question, rows, id, normalize);
       message.textContent = result.summary;
       showLinks(links, result.rows);
+      for (const { label, query } of result.followups || []) {
+        if (!next.childNodes.length) next.append(t("Lanjutkan", "Explore further"));
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.title = query;
+        button.onclick = () => {
+          ask.value = query;
+          ask.focus();
+          ask.form.requestSubmit();
+        };
+        next.append(button);
+      }
     } catch {
       if (ticket === request)
         message.textContent = t(
